@@ -115,3 +115,15 @@ That is **front matter**: settings between two lines of `---` at the very top of
 ## Still stuck?
 
 Paste your text into the practice editor on the website, or into a different Markdown viewer. If it looks right there, the problem is the tool you were using, not your Markdown. See the glossary in `Markdown_Glossary.md` for unfamiliar words.
+
+## My note looks like ordinary text
+
+That is what a source file looks like. Check the preview and the space after `#`. If the preview is unavailable, compare your text with the static example.
+
+## The name ends in .md.txt
+
+Show the complete filename. For a plain-text copy, remove only the final `.txt` and reopen the file. Renaming a Word document does not convert it to plain text.
+
+## I copied the note but cannot find a file
+
+Paste it into a text editor and save it. If you downloaded a copy, check Downloads. If the page has closed and you have no file or clipboard copy, the editor cannot recover the draft.

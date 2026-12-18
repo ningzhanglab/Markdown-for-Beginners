@@ -7,6 +7,7 @@ keep in sync by hand.
 
 Run from anywhere:   python website/prepare.py
 """
+import html
 import json
 import os
 import re
@@ -24,6 +25,10 @@ S = "00_Start_Here"
 
 # source file (relative to repo root) -> page path inside the site
 PAGES = {
+    f"{S}/Markdown_Organize_Notes.md": "start-here/organize.md",
+    f"{S}/Markdown_Read_Instructions.md": "start-here/instructions.md",
+    f"{S}/Markdown_Save_Your_Note.md": "start-here/save.md",
+    f"{H}/README.md": "deep.md",
     f"{S}/Markdown_First_Note.md": "start-here/first-note.md",
     f"{S}/Markdown_Practice_Exercises.md": "start-here/exercises.md",
     f"{S}/Markdown_Troubleshooting.md": "start-here/troubleshooting.md",
@@ -57,16 +62,12 @@ def discover_pdfs():
 
 TEMPLATES = [
     ("Minimal note", "A very simple note.", f"{T}/Markdown_Template_01_Minimal_Note.md"),
-    ("Research notes", "Daily research notes or a project log.", f"{T}/Markdown_Template_02_Research_Notes.md"),
+    ("Research notes", "Daily research log. The R example is optional.", f"{T}/Markdown_Template_02_Research_Notes.md"),
     ("Project README", "Describe a project on GitHub.", f"{T}/Markdown_Template_03_Project_README.md"),
     ("Class notes", "Notes for a class or lecture.", f"{T}/Markdown_Template_04_Class_Notes.md"),
     ("Weekly plan", "A weekly plan with daily task lists.", f"{T}/Markdown_Template_05_Weekly_Plan.md"),
     ("Meeting notes", "Decisions and action items from a meeting.", f"{T}/Markdown_Template_06_Meeting_Notes.md"),
 ]
-
-REPO_BLOB = "https://github.com/ningzhanglab/Markdown-for-Beginners/blob/main/"
-RAW = "https://raw.githubusercontent.com/ningzhanglab/Markdown-for-Beginners/main/"
-
 
 def read(rel):
     with open(os.path.join(ROOT, rel), encoding="utf-8") as f:
@@ -158,28 +159,77 @@ def fence_for(text):
     return "`" * (longest + 1)
 
 
+def course_links(body, src, page):
+    """Translate repository links without changing literal examples."""
+    def target(m):
+        path = os.path.normpath(os.path.join(os.path.dirname(src), m[1]))
+        dest = PAGES.get(path)
+        if path.endswith(".pdf"):
+            dest = "downloads/" + os.path.basename(path)
+        if not dest:
+            return m[0]
+        return "](" + os.path.relpath(dest, os.path.dirname(page) or ".") + re.sub("-+", "-", m[2]) + ")"
+
+    if page in ("deep.md", "start-here/save.md", "start-here/organize.md", "start-here/instructions.md"):
+        body = re.sub(r"\]\(([^()#]+?\.(?:md|pdf))(#[^)]*|)\)", target, body)
+    return body
+
+
 def main():
     if os.path.isdir(OUT):
         shutil.rmtree(OUT)
     os.makedirs(OUT)
 
+    note = read(f"{S}/Markdown_First_Note.md")
+    title, question, body, evidence, chart, task = [
+        html.escape(line) for line in note.splitlines() if line
+    ]
+    result = (
+        f'<p class="note-title">{title[2:]}</p><p class="note-label">{question[3:]}</p>'
+        f'<p>{body}</p><p class="note-label">{evidence[3:]}</p>'
+        f'<ul><li>{chart[2:]}</li><li>☐ {task[6:]}</li></ul>'
+    )
+
     # hand-written site pages
-    for name, dest in (("index.md", "index.md"), ("practice.md", "start-here/practice.md")):
+    for name, dest in (("resources.md", "resources.md"), ("index.md", "index.md"), ("practice.md", "start-here/practice.md")):
         with open(os.path.join(HERE, "pages", name), encoding="utf-8") as f:
-            write(dest, f.read())
+            write(dest, f.read().replace("{{SOURCE}}", html.escape(note)).replace("{{RESULT}}", result))
 
     # content pages copied from the repository folders
     for src, page in PAGES.items():
         title, body = page_title(src), read(src)
+        body = course_links(body, src, page)
         body = open_details(body)
         body = link_named_files(body, page)
         body = add_after_first_heading(body, pdf_note(src, page))
         head = f'---\ntitle: "{title}"\n---\n\n' if title else ""
-        write(page, head + body)
+        root = "../" if "/" in page else ""
+        footer = f"[Getting Started]({root}start-here/practice.md) · [Go Deeper]({root}deep.md) · [Resources]({root}resources.md)"
+        if page == "deep.md":
+            footer = "[Return to the editor](start-here/practice.md) · [Resources](resources.md)"
+        section = "Getting Started" if page in {
+            "start-here/organize.md", "start-here/instructions.md", "start-here/save.md"
+        } else "Go Deeper" if page.startswith("handbooks/") or page == "deep.md" else "Resources"
+        context = f'<p class="eyebrow">Markdown for Research Notes · {section}</p>\n\n'
+        if page == "start-here/first-note.md":
+            context += '<span id="my-first-markdown-note"></span>\n\n'
+            body += """
+## What I learned
+
+A hash introduces a heading, double stars make **bold text**, a dash starts a list and backticks mark a filename like `notes.md`.
+
+## My first task list
+
+- [ ] Write one note
+- [ ] Preview it
+- [ ] Change one line
+"""
+        write(page, head + context + body + "\n---\n\n" + footer + "\n")
 
     # templates page, generated from the real template files
     parts = [
         "---\ntitle: Templates\n---\n",
+        '<p class="eyebrow">Markdown for Research Notes · Resources</p>\n',
         "# Templates\n",
         "Copy a template, paste it into a new `.md` file or the [practice editor](start-here/practice.md), "
         "and replace the example text with your own.\n",
@@ -189,8 +239,9 @@ def main():
         pdf = os.path.basename(src)[:-3] + ".pdf"
         fence = fence_for(text)
         parts.append(f"## {label}\n")
-        parts.append(f"{blurb} [Download the `.md` file]({RAW}{src}) · [PDF](downloads/{pdf})\n")
+        parts.append(f"{blurb} [Download the `.md` file](https://raw.githubusercontent.com/ningzhanglab/Markdown-for-Beginners/main/{src}) · [PDF](downloads/{pdf})\n")
         parts.append(f"{fence}markdown\n{text}{fence}\n")
+    parts.append("[More research templates](deep.md#find-a-research-task) · [Resources](resources.md)\n")
     write("templates.md", "\n".join(parts))
 
     # PDFs
@@ -200,7 +251,7 @@ def main():
         shutil.copyfile(os.path.join(ROOT, pdf), dest)
 
     # starters for the practice editor, read from the same source files
-    starters = [{"label": "My first note", "text": read(f"{S}/Markdown_First_Note.md")}]
+    starters = [{"label": "Reading note", "text": note}]
     for label, _, src in TEMPLATES:
         starters.append({"label": f"Template: {label}", "text": read(src)})
     write("assets/starters.json", json.dumps(starters, ensure_ascii=False, indent=1))

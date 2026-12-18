@@ -25,7 +25,7 @@
       return function (_, tex) {
         var html;
         try { html = window.katex.renderToString(tex, { displayMode: display, throwOnError: false }); }
-        catch (e) { html = "<code>" + tex + "</code>"; }
+        catch (e) { html = "<code>" + escapeText(tex) + "</code>"; }
         math.push(html);
         return "MATHSLOT" + (math.length - 1) + "ENDSLOT";
       };
@@ -37,51 +37,110 @@
         .replace(/\$\$([\s\S]+?)\$\$/g, stash(true))
         .replace(/\$([^\s$](?:[^$\n]*?[^\s$])?)\$(?!\d)/g, stash(false));
     }
-    var html = window.marked.parse(parts.join(""), { gfm: true, breaks: false });
-    html = html.replace(/MATHSLOT(\d+)ENDSLOT/g, function (_, n) { return math[+n]; });
-    return window.DOMPurify.sanitize(html, { ADD_ATTR: ["target"] });
+    var renderer = new window.marked.Renderer();
+    renderer.image = function (_, title, alt) { return escapeText(alt || "Image"); };
+    renderer.html = function (raw) { return escapeText(raw); };
+    var html = window.marked.parse(parts.join(""), { gfm: true, breaks: false, renderer: renderer });
+    html = html.replace(/MATHSLOT(\d+)ENDSLOT/g, function (_, n) { return math[+n] || _; });
+    return window.DOMPurify.sanitize(html, { FORBID_TAGS: ["img", "video", "audio", "source", "iframe", "style", "form"] });
   }
 
-  var starters = [];
-  var dirty = false;
+  function escapeText(raw) {
+    var span = document.createElement("span");
+    span.textContent = raw;
+    return span.innerHTML;
+  }
 
-  function update() { preview.innerHTML = render(source.value); }
+  const status = document.getElementById("message");
+  const label = document.getElementById("viewlabel");
+  const initial = source.defaultValue;
+  let baseline = initial;
+  let current = 0;
+  let ready = false;
+  const dirty = () => source.value !== baseline;
+
+  // The source is already in the HTML. Late requests never write to it.
+  document.getElementById("tools").hidden = false;
+  status.textContent = "Copy or save your note before leaving.";
+  function update() {
+    if (ready) {
+      try {
+        preview.innerHTML = render(source.value);
+        label.textContent = "Live preview";
+        return;
+      } catch (_) {
+        status.textContent = "Live preview unavailable. Your text is still here.";
+      }
+    }
+    if (source.value !== initial) {
+      label.textContent = "Text only · preview unavailable";
+      preview.textContent = source.value;
+    } else if (label.textContent.startsWith("Text only")) {
+      preview.textContent = source.value;
+    }
+  }
+  source.addEventListener("input", update);
+  window.addEventListener("beforeunload", function (event) {
+    if (!dirty()) return;
+    event.preventDefault();
+    event.returnValue = true;
+  });
+  fetch(new URL("starters.json", base)).then(r => r.json()).then(starters => {
+    if (starters[0].text !== initial) throw Error("Example mismatch");
+    starters.forEach((item, i) => starter.add(new Option(item.label, i)));
+    document.getElementById("examples").hidden = false;
+    starter.addEventListener("change", function () {
+      if (dirty() && !window.confirm("Replace your edits? Cancel to save a copy first.")) {
+        starter.value = current;
+        return;
+      }
+      current = Number(starter.value);
+      baseline = starters[current].text;
+      source.value = baseline;
+      update();
+      status.textContent = "Example loaded. Save your edits before leaving.";
+    });
+  }).catch(() => { status.textContent = "Other examples unavailable. You can still save this note."; });
 
   Promise.all([
     load("https://cdn.jsdelivr.net/npm/marked@12.0.2/marked.min.js"),
-    load("https://cdn.jsdelivr.net/npm/dompurify@3.1.6/dist/purify.min.js"),
-    fetch(new URL("starters.json", base)).then(function (r) { return r.json(); })
-  ]).then(function (res) {
-    starters = res[2];
-    starters.forEach(function (s, i) {
-      var o = document.createElement("option");
-      o.value = i; o.textContent = s.label; starter.appendChild(o);
-    });
-    source.value = starters[0].text;
-    dirty = false;
-    update();
-  }).catch(function () {
-    preview.textContent = "The preview could not load. Check your internet connection and reload the page.";
+    load("https://cdn.jsdelivr.net/npm/dompurify@3.1.6/dist/purify.min.js")
+  ]).then(() => { ready = true; update(); }).catch(() => {
+    status.textContent = "Live preview unavailable. Compare the example and save your text before reloading.";
   });
 
-  source.addEventListener("input", function () { dirty = true; update(); });
-  var current = 0;
-  starter.addEventListener("change", function () {
-    if (dirty && !window.confirm("Replace what you typed with this example?")) {
-      starter.value = current;
-      return;
+  copyBtn.addEventListener("click", async function () {
+    try {
+      await navigator.clipboard.writeText(source.value);
+      status.textContent = "Copied to the clipboard. Paste into a text editor and save as notes.md.";
+    } catch (_) {
+      source.focus();
+      source.select();
+      status.textContent = "Text selected. Press Command+C or Ctrl+C, or use your device’s Copy command.";
     }
-    current = +starter.value;
-    source.value = starters[current].text;
-    dirty = false;
-    update();
   });
-  copyBtn.addEventListener("click", function () {
-    if (navigator.clipboard) {
-      navigator.clipboard.writeText(source.value).then(function () {
-        copyBtn.textContent = "Copied";
-        setTimeout(function () { copyBtn.textContent = "Copy my Markdown"; }, 1500);
-      });
-    } else { source.select(); }
+
+  document.getElementById("save").addEventListener("click", async function () {
+    const file = new Blob([source.value], {type: "text/markdown;charset=utf-8"});
+    try {
+      if (window.showSaveFilePicker) {
+        const handle = await window.showSaveFilePicker({suggestedName: "notes.md"});
+        const writer = await handle.createWritable();
+        await writer.write(file);
+        await writer.close();
+        baseline = await file.text();
+        status.textContent = "Saved. Reopen your file to check the title and year.";
+      } else {
+        const link = document.createElement("a");
+        link.href = URL.createObjectURL(file);
+        link.download = "notes.md";
+        link.click();
+        setTimeout(() => URL.revokeObjectURL(link.href), 30000);
+        status.textContent = "Check your downloads. Reopen the new copy before closing this page.";
+      }
+    } catch (error) {
+      status.textContent = error.name === "AbortError" ? "Save cancelled. Your note is still here." :
+        "Could not save. Copy your text into a plain-text editor instead.";
+    }
   });
 })();

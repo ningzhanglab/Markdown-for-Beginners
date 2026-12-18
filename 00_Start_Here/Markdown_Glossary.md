@@ -34,3 +34,11 @@ Plain-language meanings for words you will meet while learning Markdown. You do 
 - **Vault** — in Obsidian, the folder that holds all your notes.
 - **VS Code** — a free code editor with a built-in Markdown preview.
 - **Wiki link** — a link written as `[[note name]]`. Obsidian and some other tools support it; GitHub does not.
+
+## Keeping a note
+
+- **File** — a named item you can reopen, such as `notes.md`.
+- **Folder** — a place to group related files. Two different folders can each hold a file named `notes.md`.
+- **Extension** — the ending of a filename. In `notes.md.txt` the final extension is `.txt`.
+- **Clipboard** — temporary space for copied text. Paste it into a document and save it before copying something else.
+- **UTF-8** — a way to store characters from many languages in one plain-text file.

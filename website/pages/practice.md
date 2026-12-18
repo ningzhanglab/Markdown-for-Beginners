@@ -1,56 +1,83 @@
 ---
-title: Practice editor
+hide: [toc, navigation]
 ---
 
-# Practice editor
+<div class="course-home" markdown="1">
 
-Type Markdown on the left. The rendered result appears on the right as you type. Nothing you write leaves your browser, and nothing is saved when you close the page.
+<p class="eyebrow">Markdown for Research Notes &nbsp; / &nbsp; Getting Started · 1 of 4</p>
 
-<div class="practice-toolbar">
-  <label for="starter">Start from:</label>
-  <select id="starter" aria-label="Choose a starter example"></select>
-  <button type="button" id="copy">Copy my Markdown</button>
+# Edit a reading note
+
+You have a seminar tomorrow. Change **Reading note** to **Seminar note** on the first line. Keep the `#` and the space. Only the title should change.
+
+<div class="spread" id="practice">
+<div class="sheet">
+<label class="eyebrow" for="source">Your Markdown</label>
+<textarea id="source" spellcheck="false" rows="10">{{SOURCE}}</textarea>
 </div>
+<div class="sheet"><span class="eyebrow" id="viewlabel">Example preview</span>
+<div id="preview">{{RESULT}}</div></div>
+</div>
+<div class="actions" id="tools" hidden>
+<button type="button" class="primary" id="copy">Copy my Markdown</button>
+<button type="button" id="save">Save a .md file</button>
+</div>
+<p id="message" role="status">Select the source to copy it manually. The example above is readable without scripts.</p>
+
+Copying only puts text on your clipboard. Save it as `notes.md` in a new folder before leaving. **This page does not save drafts.** Use the teaching example here and keep confidential notes on your computer.
+
+[How to save on Mac or Windows (opens a new tab)](save.md){ target="_blank" rel="noopener" } · [Open the original note](first-note.md)
+
+<div class="actions" id="examples" hidden><label for="starter">Try another example</label><select id="starter"></select></div>
+
+## Read the note
+
+The finished title is **Seminar note**. The question and both items stay in place. You can follow the rest without typing.
+
+| Source | What to look for |
+|---|---|
+| `# Reading note` | One hash gives the note its title. Change the words after the space. |
+| `## Question` | Two hashes mark a section. Its question is ordinary text. |
+| `## Evidence to find` | This section lists what you still need, before you have results. |
+| `- A chart for 2007` | A dash and a space start a list item. |
+| `- [ ] Check the source and the unit of observation` | The empty box means “still to do”. Type `[x]` when done. Some previews show the brackets. |
+
+<details markdown="1">
+<summary>First time seeing “unit of observation”?</summary>
+
+What does one point represent? Here each point will represent one country. Compare GDP per person and life expectancy at birth across countries. The question alone gives you no results about individuals or causation.
+
+</details>
+
+## Try it yourself
+
+Change **2007** to **2002**. The note now requests a different chart. Restore **2007** before you save. A neat preview can still ask for the wrong evidence.
+
+Coming from the AI lesson? Put your question under **Question** and list the evidence you need. Keep the limits in a separate section, for example:
+
+```markdown
+## Limits
+
+- Use only the supplied question. No data have been shared.
+- Plan one chart. Do not invent results or report a causal effect.
+```
+
+## If the title still shows a hash
+
+Check that you are looking at the preview and have a space after `#`. If live preview is unavailable, compare `# Seminar note` with **Seminar note** here. Copy the source by hand and [save it](save.md) before reloading.
 
 <details class="cheat" markdown="1">
 <summary>Syntax reminder</summary>
 
-| You type | You get |
-|---|---|
-| `# Title` | A big heading |
-| `## Section` | A smaller heading |
-| `**bold**` | **bold** |
-| `*italic*` | *italic* |
-| `- item` | A bullet |
-| `1. item` | A numbered item |
-| `- [ ] task` | A checkbox |
-| `[text](https://example.com)` | A link |
-| `` `code` `` | Code style |
-| `> quote` | A quotation |
-| `$x^2$` | Math (if your tool supports it) |
+Try `**bold**` for **bold**, `*italic*` for *italic*, `1. item` for a numbered step, `> quote` for a quotation and `[label](address)` for a link. Wrap filenames in backticks. Try `$x^2$` for math when the viewer supports it.
 
-More in the [Simple Cheat Sheet](../cheat-sheets/simple.md).
+[Full simple cheat sheet](../cheat-sheets/simple.md)
 
 </details>
 
-<div class="practice" id="practice">
-  <div>
-    <h3>Type here</h3>
-    <textarea id="source" spellcheck="false" aria-label="Markdown source"></textarea>
-  </div>
-  <div>
-    <h3>You will see</h3>
-    <div id="preview" class="preview" aria-live="polite"></div>
-  </div>
+You can stop once your local copy opens with the new title and 2007.
+
+[Next · Organize your notes](organize.md) · [Go Deeper](../deep.md) · [Practice with solutions](exercises.md)
+
 </div>
-
-Ready for more? Try the [practice exercises](exercises.md).
-
-!!! tip "Things to try"
-    - Change `#` to `##` and watch the heading get smaller.
-    - Turn a word bold with `**double asterisks**`.
-    - Add a line starting with `- [ ]` to make a checkbox.
-    - Write `$x^2$` for inline math.
-    - Put a filename in `backticks`.
-
 <script src="../../assets/javascripts/practice.js"></script>

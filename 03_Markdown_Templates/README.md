@@ -12,3 +12,5 @@ These templates are meant to be copied and renamed.
 | `Markdown_Template_06_Meeting_Notes.md` | Decisions and action items from a meeting |
 
 Open any `.md` file in VS Code or GitHub and start replacing the example text.
+
+For a reading note, seminar outline, literature matrix, variable dictionary or analysis plan, [find a research task](../01_Markdown_Handbooks/README.md#find-a-research-task). The R example in Research Notes is optional.
