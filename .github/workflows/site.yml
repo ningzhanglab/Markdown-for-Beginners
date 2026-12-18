@@ -39,7 +39,7 @@ jobs:
 
   preview:
     if: github.event_name == 'pull_request'
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     permissions:
       contents: read
     steps:
@@ -49,7 +49,7 @@ jobs:
           python-version: "3.12"
       - run: pip install -r website/requirements.txt playwright==1.51.0
       - run: python website/prepare.py && mkdocs build --strict --config-file website/mkdocs.yml
-      - run: python -m playwright install --with-deps chromium
+      - run: google-chrome --version
       - run: python website/tests/browser.py
       - uses: actions/upload-artifact@v4
         if: always()

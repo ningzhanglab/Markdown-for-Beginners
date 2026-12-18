@@ -2,6 +2,7 @@
 from functools import partial
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
+from shutil import which
 from threading import Thread
 from playwright.sync_api import sync_playwright, expect
 
@@ -14,7 +15,7 @@ root = f"http://127.0.0.1:{http.server_port}/"
 editor = root + "start-here/practice/"
 note = Path("00_Start_Here/Markdown_First_Note.md").read_text()
 with sync_playwright() as pw:
-    browser = pw.chromium.launch()
+    browser = pw.chromium.launch(executable_path=which("google-chrome"))
     page = browser.new_page()
     page.goto(root)
     page.locator("article a.primary").click()
@@ -29,19 +30,30 @@ with sync_playwright() as pw:
             if width in [390, 1440]:
                 page.screenshot(path=shots / f"{name}-{width}.png", full_page=True)
             assert page.evaluate("document.documentElement.scrollWidth <= innerWidth + 1"), (width, path)
+    for file in sorted(folder.rglob("index.html")):
+        page.goto(root + str(file.parent.relative_to(folder)) + "/")
+        assert page.locator("article").count() == 1, file
     page.goto(root + "deep/")
     ids = page.locator('article a[href*="beginner-handbook/#"]').evaluate_all("els=>els.map(e=>e.hash.slice(1))")
     page.goto(root + "handbooks/beginner-handbook/")
-    assert len(set(ids)) == 74
-    assert page.evaluate("ids => ids.every(id=>document.getElementById(id))", ids)
-    page.emulate_media(color_scheme="dark")
+    assert len(set(ids)) == 74, ids
+    missing = page.evaluate("ids => ids.filter(id=>!document.getElementById(id))", ids)
+    assert not missing, missing
+    page = browser.new_page(color_scheme="dark", viewport={"width":1440,"height":900})
     page.goto(editor)
     source = page.locator("#source")
     edited = note.replace("Reading note", "Seminar note")
+    source.focus()
+    page.keyboard.press("Tab")
+    expect(page.locator("#copy")).to_be_focused()
     source.fill(edited)
     expect(page.locator("#viewlabel")).to_have_text("Live preview")
     expect(page.locator("#preview h1")).to_have_text("Seminar note")
     page.screenshot(path=shots / "edited-dark.png", full_page=True)
+    page.context.grant_permissions(["clipboard-write", "clipboard-read"])
+    page.click("#copy")
+    expect(page.locator("#message")).to_contain_text("Copied to the clipboard")
+    assert page.evaluate("navigator.clipboard.readText()") == edited
     page.on("dialog", lambda d: d.dismiss())
     page.select_option("#starter", "2")
     expect(source).to_have_value(edited)
