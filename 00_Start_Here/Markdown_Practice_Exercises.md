@@ -194,3 +194,25 @@ I want a **relaxed** weekend this time.
 ```
 
 </details>
+
+## Optional seminar practice
+
+Write a note with a question, an unchecked task and the filename `notes.md`. Keep the year 2007. You can read the example straight away.
+
+<details>
+<summary>Show an example</summary>
+
+```markdown
+# Seminar note
+
+## Question
+
+Which countries appear in the chart?
+
+- [ ] Check the **2007** sample.
+- Record the answer in `notes.md`.
+```
+
+A single hash marks the title. Double stars emphasize a word or year. A dash starts a list. Backticks keep the filename literal.
+
+</details>

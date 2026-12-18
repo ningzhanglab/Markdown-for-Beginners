@@ -1,18 +1,8 @@
-# My First Markdown Note
+# Reading note
 
-If you can read this in a Markdown preview, it is working.
+## Question
+Do people live longer in richer countries?
 
-## What I learned
-
-- `#` makes a heading.
-- `**text**` makes **bold text**.
-- `-` makes a bullet list.
-- Backticks show `code` or filenames.
-
-## My first task list
-
-- [ ] Write one note
-- [ ] Preview it
-- [ ] Change one line
-
-That is enough to start using Markdown.
+## Evidence to find
+- A chart for 2007
+- [ ] Check the source and the unit of observation

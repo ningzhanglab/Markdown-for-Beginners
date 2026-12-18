@@ -1,31 +1,62 @@
-/* Practice editor */
-.practice { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin: 1rem 0; }
-.practice h3 { margin: 0 0 .4rem; font-size: .8rem; letter-spacing: .04em; text-transform: uppercase; opacity: .7; }
-.practice textarea {
-  width: 100%; min-height: 26rem; box-sizing: border-box; padding: .8rem;
-  font: .8rem/1.5 var(--md-code-font-family, monospace);
-  color: var(--md-code-fg-color); background: var(--md-code-bg-color);
-  border: 1px solid var(--md-default-fg-color--lighter); border-radius: .2rem; resize: vertical;
+/* Research tools 1.0.0. Material uses a scaled root. */
+:root {
+  --md-text-font: "Source Sans 3", system-ui, sans-serif;
+  --md-code-font: "JetBrains Mono", monospace;
 }
-.practice .preview {
-  min-height: 26rem; box-sizing: border-box; padding: .2rem 1rem; overflow: auto;
-  border: 1px solid var(--md-default-fg-color--lighter); border-radius: .2rem;
+body[data-md-color-scheme] {
+  --paper:#fafaf7; --sheet:#fff; --ink:#192c2a; --soft:#465c58;
+  --action:#21645a; --on-action:white; --line:#d5dedb; --ring:#1756a9;
+  --md-default-bg-color:var(--paper); --md-default-fg-color:var(--ink);
+  --md-default-fg-color--light:var(--soft); --md-typeset-color:var(--ink);
+  --md-typeset-a-color:var(--action); --md-accent-fg-color:var(--action);
+  --md-primary-fg-color:var(--action); --md-primary-bg-color:var(--on-action);
 }
-.practice-toolbar { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; margin: .5rem 0; }
-.practice-toolbar button, .practice-toolbar select {
-  font: inherit; padding: .3rem .8rem; cursor: pointer;
-  color: var(--md-default-fg-color); background: var(--md-default-bg-color);
-  border: 1px solid var(--md-default-fg-color--light); border-radius: .2rem;
+body[data-md-color-scheme=slate] {
+  --paper:#12201f; --sheet:#1b2b29; --ink:#f1f6f4; --soft:#bdd0ca;
+  --action:#8adbc6; --on-action:#12201f; --line:#405451; --ring:#f4c96b;
 }
-.practice-toolbar button:hover { border-color: var(--md-accent-fg-color); }
-.practice .preview table { display: table; }
-.practice .preview pre { background: var(--md-code-bg-color); padding: .6rem; overflow: auto; }
-.practice .preview blockquote { margin-left: 0; padding-left: 1rem; border-left: .2rem solid var(--md-default-fg-color--lighter); }
-@media (max-width: 60em) { .practice { grid-template-columns: 1fr; } }
-
-/* Collapsible syntax reminder and exercise solutions */
-details.cheat { margin: .5rem 0 1rem; }
-details.cheat > summary { cursor: pointer; font-weight: 600; }
-details > summary { cursor: pointer; }
-.md-typeset details.cheat table:not([class]) th,
-.md-typeset details.cheat table:not([class]) td { padding: .3em .9em; }
+.md-grid { max-width:1248px }
+.md-content .md-typeset { font-size:.9rem; line-height:1.65; overflow-wrap:anywhere }
+.md-typeset > :is(p,ul,ol,blockquote),.course-home > p { max-width:72ch }
+.md-content .md-typeset h1 { font-size:2rem; line-height:1.15; font-weight:650; letter-spacing:-.03em; color:var(--ink); margin:0 0 16px }
+.md-content .md-typeset h2 { font-size:1.4rem; font-weight:600; margin-top:48px }
+.md-typeset a:not(.primary,.headerlink,.md-content__button) { text-decoration:underline; text-underline-offset:.16em }
+.md-typeset .eyebrow,.md-typeset #message { color:var(--soft); font-size:.8rem; font-weight:550 }
+.md-typeset .eyebrow { display:block; margin:0 0 16px }
+.course-home { max-width:1184px; margin:auto; padding-block:24px 48px }
+.spread { display:grid; gap:24px; margin:24px 0; grid-template-columns: minmax(0,1fr) }
+.spread > * { min-width:0 }
+.sheet { background:var(--sheet); padding:24px; border:1px solid var(--line); border-radius:8px }
+.sheet .eyebrow { border-bottom:1px solid var(--line); padding-bottom:12px }
+.sheet p,.sheet ul { margin:8px 0 }
+.sheet .note-title,.md-content .sheet h1 { font-size:1.4rem; line-height:1.3; font-weight:650; margin:0 0 16px }
+.sheet .note-label,.md-content .sheet h2 { font-size:.95rem; font-weight:650; margin:16px 0 4px }
+.md-typeset .sheet .original,.md-typeset .original code,.sheet textarea {
+  background:transparent; color:var(--ink); font:.8rem/1.55 "JetBrains Mono",monospace;
+  white-space:pre-wrap; overflow-wrap:anywhere; margin:0; padding:0
+}
+.sheet textarea { width:100%; resize:vertical; border:1px solid var(--soft); border-radius:8px; padding:12px }
+#preview { overflow:auto; max-height:26rem }
+.actions:not([hidden]) { display:flex; gap:16px; align-items:center; flex-wrap:wrap }
+.actions button,.actions select,.md-typeset .primary,.md-typeset summary {
+  cursor:pointer; min-height:44px; padding:8px 16px; border-radius:8px; font:inherit; max-width:100%
+}
+.actions select { background:var(--sheet); color:var(--ink); border:1px solid var(--soft) }
+.actions button { color:var(--action); text-decoration:underline }
+.md-typeset .primary { background:var(--action); color:var(--on-action); font-weight:600; display:inline-block; text-decoration:none }
+.md-typeset .primary:hover { color:var(--on-action); text-decoration:underline }
+.md-typeset details { font-size:.8rem }
+.md-typeset :focus-visible,.md-header :focus-visible { outline:3px solid var(--ring); outline-offset:3px }
+.md-typeset .sheet table { display:table }
+@media(min-width:1024px) {
+  .spread { grid-template-columns:repeat(2,minmax(0,1fr)) }
+  .md-content__inner:has(.course-home) { margin-inline:32px }
+}
+@media(max-width:767px) {
+  .md-content__inner { margin-inline:16px }
+  .md-content .md-typeset h1 { font-size:1.5rem }
+  .sheet { padding:16px }
+  .spread { gap:16px }
+  .course-home { padding-top:8px }
+  .md-header__title { margin-inline:0; font-size:.74rem }
+}

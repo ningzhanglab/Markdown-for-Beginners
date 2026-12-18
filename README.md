@@ -1,19 +1,31 @@
-# Markdown for Beginners
+# Markdown for Research Notes
 
-**A practical Markdown starter kit** for students, researchers, and first-time GitHub users. Learn headings, links, tables, code blocks, math, README files, and research notes by editing examples.
+Turn a reading question into a note you can keep. No GitHub account required.
 
-No Git or programming experience is required. A Markdown file is plain text, so any text editor can open it and there is nothing to install or build.
+**[Edit a reading note](https://ningzhanglab.github.io/Markdown-for-Beginners/start-here/practice/)**
 
-**Prefer your browser?** Read everything, and practice with a live editor, at **<https://ningzhanglab.github.io/Markdown-for-Beginners/>**. Nothing to install.
+Read the example in your browser, or open the [plain-text note](00_Start_Here/Markdown_First_Note.md) offline. Change only the words *Reading note* to *Seminar note*. Keep the space after the hash. The title changes while your question stays the same.
+
+```markdown
+# Reading note
+
+## Question
+Do people live longer in richer countries?
+
+## Evidence to find
+- A chart for 2007
+- [ ] Check the source and the unit of observation
+```
 
 ## Start in five minutes
 
-1. Open [Markdown_First_Note.md](00_Start_Here/Markdown_First_Note.md), then click the **Raw** or edit view to see its plain-text syntax.
-2. Change the heading, add a bullet point, and add **bold** text.
-3. Keep the [Simple Cheat Sheet (PDF)](02_Markdown_Cheat_Sheets/Markdown_Simple_Cheat_Sheet.pdf) beside you.
-4. For a complete introduction, read the [Beginner Handbook (PDF)](01_Markdown_Handbooks/Markdown_Beginner_Handbook.pdf) or [editable Markdown](01_Markdown_Handbooks/Markdown_Beginner_Handbook.md).
-5. Try the [practice exercises](00_Start_Here/Markdown_Practice_Exercises.md). If something does not look right, see [Why doesn't mine look right?](00_Start_Here/Markdown_Troubleshooting.md)
-6. Copy a template and make it your own.
+**Getting Started** · [Read the note](00_Start_Here/Markdown_First_Note.md) → [Organize your ideas](00_Start_Here/Markdown_Organize_Notes.md) → [Check AI edits](00_Start_Here/Markdown_Read_Instructions.md) → [Save and reopen notes.md](00_Start_Here/Markdown_Save_Your_Note.md).
+
+**Go Deeper** · [Choose a research task or follow the six modules](01_Markdown_Handbooks/README.md). The [complete handbook](01_Markdown_Handbooks/Markdown_Beginner_Handbook.md) keeps all 74 sections in order.
+
+## Resources
+
+[Practice with answers](00_Start_Here/Markdown_Practice_Exercises.md) · [Printable handbook](01_Markdown_Handbooks/Markdown_Beginner_Handbook.pdf) · [Find a template](03_Markdown_Templates/README.md)
 
 ## Contents
 
@@ -29,7 +41,7 @@ No Git or programming experience is required. A Markdown file is plain text, so 
 | Goal | Copy this file |
 |---|---|
 | Simple notes | [Minimal Note](03_Markdown_Templates/Markdown_Template_01_Minimal_Note.md) |
-| Reading notes or daily research log | [Research Notes](03_Markdown_Templates/Markdown_Template_02_Research_Notes.md) |
+| Daily research log (optional R example) | [Research Notes](03_Markdown_Templates/Markdown_Template_02_Research_Notes.md) |
 | Describe a project on GitHub | [Project README](03_Markdown_Templates/Markdown_Template_03_Project_README.md) |
 | Notes for a class or lecture | [Class Notes](03_Markdown_Templates/Markdown_Template_04_Class_Notes.md) |
 | Plan your week | [Weekly Plan](03_Markdown_Templates/Markdown_Template_05_Weekly_Plan.md) |
@@ -77,6 +89,6 @@ Copyright (c) 2026 Ning Zhang. Everything in this repository is licensed under t
 
 ## Source and maintenance
 
-Separated from the original combined [Writing Toolkit](https://github.com/ningzhanglab/For-beginner-Latex-Markdown-and-more), preserving its lesson files and PDF reading copies. Folders are numbered 00 to 03 in reading order. The PDFs are built from the `.md` files with the settings in [`build/`](build/); see [build/README.md](build/README.md).
+Separated from the original combined [Writing Toolkit](https://github.com/ningzhanglab/For-beginner-Latex-Markdown-and-more), preserving its lesson files and PDF reading copies. Folders 00 to 03 group the original course materials. The PDFs are built from the `.md` files with the settings in [`build/`](build/); see [build/README.md](build/README.md).
 
 Keep personal or confidential research data out of public repositories.

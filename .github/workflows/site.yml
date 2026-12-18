@@ -31,10 +31,31 @@ jobs:
       - name: Copy the repository's Markdown into the site
         run: python website/prepare.py
       - name: Build (fails on any broken link)
-        run: mkdocs build --config-file website/mkdocs.yml
+        run: mkdocs build --strict --config-file website/mkdocs.yml
+      - run: python website/tests/check_course.py
       - uses: actions/upload-pages-artifact@v3
         with:
           path: website/_site
+
+  preview:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r website/requirements.txt playwright==1.51.0
+      - run: python website/prepare.py && mkdocs build --strict --config-file website/mkdocs.yml
+      - run: python -m playwright install --with-deps chromium
+      - run: python website/tests/browser.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: course-previews
+          path: website/previews/
 
   deploy:
     if: github.event_name != 'pull_request'

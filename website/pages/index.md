@@ -1,81 +1,45 @@
 ---
-title: Markdown for Beginners
-hide:
-  - toc
+hide: [toc, navigation]
 ---
 
-# Markdown for Beginners
+<div class="course-home" markdown="1">
 
-**A practical Markdown starter kit** for students, researchers, and first-time GitHub users. Learn headings, links, tables, code blocks, math, README files, and research notes by editing examples.
+<p class="eyebrow">Ning Zhang Lab &nbsp; / &nbsp; Research tools</p>
 
-No Git, account, or programming experience is required. You can start right here in your browser.
+# Markdown for Research Notes
 
-## Start in five minutes
+Turn a reading question into a note you can keep. No GitHub account required.
 
-1. Open the [practice editor](start-here/practice.md). Type on the left; the result appears on the right.
-2. Change the heading, add a bullet point, and make a word **bold**.
-3. Keep the [Simple Cheat Sheet](cheat-sheets/simple.md) open beside you.
-4. Try the [practice exercises](start-here/exercises.md). If something looks wrong, see [Why doesn't mine look right?](start-here/troubleshooting.md)
-5. When you want the full story, read the [Beginner Handbook](handbooks/beginner-handbook.md). It starts with a short guide to which sections to read first.
-6. Copy a [template](templates.md) and make it your own.
-
-!!! tip "Want to keep your notes?"
-    Markdown files are plain text ending in `.md`. Create `notes.md` in any text editor (VS Code is a good choice), paste in what you wrote, and you have a real Markdown file. The [setup guide](handbooks/setup-and-editors.md) shows how to preview it.
-
-## What is here
-
-<div class="grid cards" markdown>
-
-- **[Your first note](start-here/first-note.md)**
-
-    The smallest useful Markdown file. Five minutes.
-
-- **[Practice editor](start-here/practice.md)**
-
-    Type Markdown and watch it render. Nothing to install.
-
-- **[Practice exercises](start-here/exercises.md)**
-
-    Ten short tasks, each with a solution you can reveal.
-
-- **[Why doesn't mine look right?](start-here/troubleshooting.md)**
-
-    The most common slips, with the fix beside each one.
-
-- **[Cheat sheets](cheat-sheets/simple.md)**
-
-    Simple sheet for day one; advanced sheet when you need more.
-
-- **[Handbooks](handbooks/beginner-handbook.md)**
-
-    The beginner handbook, plus a guide to editors and setup.
-
-- **[Templates](templates.md)**
-
-    Notes, research log, README, class notes, weekly plan, and meeting notes to copy.
-
+<div class="spread">
+<div class="sheet"><span class="eyebrow">What you type</span><pre class="original"><code>{{SOURCE}}</code></pre></div>
+<div class="sheet"><span class="eyebrow">What you see</span>{{RESULT}}</div>
 </div>
 
-Unfamiliar word? Try the [glossary](start-here/glossary.md).
+[Edit a reading note](start-here/practice.md){ .primary }
 
-## Which editor?
+Read the example or change the title yourself. Nothing to install.
 
-| If you want... | Try |
-|---|---|
-| A file editor already familiar to many developers | VS Code |
-| To edit a repository README online | GitHub's web editor |
-| A personal linked-note library | Obsidian |
-| A browser-based collaborative note | HackMD |
-| A live-preview Markdown editor | Typora, MarkText, or a similar editor |
-| Code, citations, and multi-format output | Quarto |
+## Two ways to learn
 
-VS Code supports Markdown previews without an extra extension. See the [editors guide](handbooks/setup-and-editors.md) for more detail.
+<div class="spread" markdown="1">
+<div markdown="1">
 
-!!! note "Markdown looks slightly different in different tools"
-    Basic Markdown travels well between editors. Math, footnotes, callouts, and citations can differ between GitHub Flavored Markdown, Obsidian, and Quarto. Check the tool where your document will be read.
+### [Getting Started](start-here/practice.md)
 
-## Companion collection
+Prepare for a seminar, spot a missing instruction and reopen your note on your computer.
 
-For research papers, equations, typeset homework, and academic presentations, see [LaTeX for Beginners](https://github.com/ningzhanglab/LaTeX-for-Beginners).
+</div>
+<div markdown="1">
 
-*Keep personal or confidential research data out of public repositories.*
+### [Go Deeper](deep.md)
+
+Follow six modules or go straight to the [complete handbook](handbooks/beginner-handbook.md) for all 74 sections.
+
+</div>
+</div>
+
+## [Resources](resources.md)
+
+[Cheat sheets](cheat-sheets/simple.md) · [Templates](templates.md) · [Fix a problem](start-here/troubleshooting.md) · [Choose an editor](handbooks/setup-and-editors.md)
+
+</div>
