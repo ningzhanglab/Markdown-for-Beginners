@@ -26,7 +26,7 @@ You have a seminar tomorrow. Change **Reading note** to **Seminar note** on the 
 
 Copying only puts text on your clipboard. Save it as `notes.md` in a new folder before leaving. **This page does not save drafts.** Use the teaching example here and keep confidential notes on your computer.
 
-[How to save on Mac or Windows](save.md) · [Open the original note](first-note.md)
+[How to save on Mac or Windows (opens a new tab)](save.md){ target="_blank" rel="noopener" } · [Open the original note](first-note.md)
 
 <div class="actions" id="examples" hidden><label for="starter">Try another example</label><select id="starter"></select></div>
 

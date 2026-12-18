@@ -207,11 +207,29 @@ def main():
         footer = f"[Getting Started]({root}start-here/practice.md) · [Go Deeper]({root}deep.md) · [Resources]({root}resources.md)"
         if page == "deep.md":
             footer = "[Return to the editor](start-here/practice.md) · [Resources](resources.md)"
-        write(page, head + body + "\n---\n\n" + footer + "\n")
+        section = "Getting Started" if page in {
+            "start-here/organize.md", "start-here/instructions.md", "start-here/save.md"
+        } else "Go Deeper" if page.startswith("handbooks/") or page == "deep.md" else "Resources"
+        context = f'<p class="eyebrow">Markdown for Research Notes · {section}</p>\n\n'
+        if page == "start-here/first-note.md":
+            context += '<span id="my-first-markdown-note"></span>\n\n'
+            body += """
+## What I learned
+
+A hash introduces a heading, double stars make **bold text**, a dash starts a list and backticks mark a filename like `notes.md`.
+
+## My first task list
+
+- [ ] Write one note
+- [ ] Preview it
+- [ ] Change one line
+"""
+        write(page, head + context + body + "\n---\n\n" + footer + "\n")
 
     # templates page, generated from the real template files
     parts = [
         "---\ntitle: Templates\n---\n",
+        '<p class="eyebrow">Markdown for Research Notes · Resources</p>\n',
         "# Templates\n",
         "Copy a template, paste it into a new `.md` file or the [practice editor](start-here/practice.md), "
         "and replace the example text with your own.\n",

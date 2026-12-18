@@ -24,6 +24,8 @@ with sync_playwright() as pw:
         page.set_viewport_size({"width": width, "height": 900})
         for name, path in [("home", ""), ("lesson", "start-here/practice/"), ("deep", "deep/"), ("resources", "resources/")]:
             page.goto(root + path)
+            if name == "home":
+                expect(page.locator("article a.primary")).to_be_in_viewport()
             if name == "lesson":
                 expect(page.locator("#source")).to_have_value(note)
                 expect(page.locator("#starter option")).to_have_count(7)
@@ -49,7 +51,13 @@ with sync_playwright() as pw:
     source.fill(edited)
     expect(page.locator("#viewlabel")).to_have_text("Live preview")
     expect(page.locator("#preview h1")).to_have_text("Seminar note")
+    source.fill(edited.replace("2007", "2002"))
+    expect(page.locator("#preview")).to_contain_text("2002")
+    source.fill(edited)
+    expect(page.locator("#preview")).to_contain_text("2007")
     page.screenshot(path=shots / "edited-dark.png", full_page=True)
+    assert page.locator("article a[href*='save/']").first.evaluate(
+        "a => getComputedStyle(a).color") == "rgb(138, 219, 198)"
     page.context.grant_permissions(["clipboard-write", "clipboard-read"])
     page.click("#copy")
     expect(page.locator("#message")).to_contain_text("Copied to the clipboard")
@@ -76,5 +84,18 @@ with sync_playwright() as pw:
         expect(offline.locator("#preview")).to_contain_text("A chart for 2007")
         offline.locator("#source").fill(edited)
         expect(offline.locator("#source")).to_have_value(edited)
+    delayed = browser.new_page()
+    delayed.route("**/starters.json", lambda route: waiting.append(route))
+    waiting = []
+    with delayed.expect_request("**/starters.json"):
+        delayed.goto(editor, wait_until="domcontentloaded")
+    delayed.locator("#source").fill(edited)
+    waiting[0].continue_()
+    expect(delayed.locator("#starter option")).to_have_count(7)
+    expect(delayed.locator("#source")).to_have_value(edited)
+    delayed.on("dialog", lambda d: d.accept())
+    delayed.select_option("#starter", "2")
+    expect(delayed.locator("#source")).to_have_value(
+        Path("03_Markdown_Templates/Markdown_Template_02_Research_Notes.md").read_text())
     browser.close()
 http.shutdown()

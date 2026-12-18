@@ -20,7 +20,7 @@ body[data-md-color-scheme=slate] {
 .md-typeset > :is(p,ul,ol,blockquote),.course-home > p { max-width:72ch }
 .md-content .md-typeset h1 { font-size:2rem; line-height:1.15; font-weight:650; letter-spacing:-.03em; color:var(--ink); margin:0 0 16px }
 .md-content .md-typeset h2 { font-size:1.4rem; font-weight:600; margin-top:48px }
-.md-typeset a:not(.primary,.headerlink,.md-content__button) { text-decoration:underline; text-underline-offset:.16em }
+.md-typeset a:not(.primary,.headerlink,.md-content__button) { color:var(--action); text-decoration:underline; text-underline-offset:.16em }
 .md-typeset .eyebrow,.md-typeset #message { color:var(--soft); font-size:.8rem; font-weight:550 }
 .md-typeset .eyebrow { display:block; margin:0 0 16px }
 .course-home { max-width:1184px; margin:auto; padding-block:24px 48px }
@@ -60,3 +60,13 @@ body[data-md-color-scheme=slate] {
   .course-home { padding-top:8px }
   .md-header__title { margin-inline:0; font-size:.74rem }
 }
+
+/* Keep the example and its action together on small screens. */
+@media(max-width:1023px) {
+  .specimen .sheet:last-child { grid-row:1 }
+  .md-header .md-header__ellipsis { white-space:normal; line-height:1.2; display:flex; align-items:center; height:100% }
+}
+.md-content .md-typeset .course-home pre code { white-space:pre-wrap; overflow-wrap:anywhere }
+.md-content .md-typeset .course-home pre { min-width:0 }
+.md-typeset .sheet li:has(input[type="checkbox"]) { list-style:none }
+.md-content .md-typeset :is(.actions, .sheet) button:focus-visible { outline:3px solid var(--ring); outline-offset:3px }

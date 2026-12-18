@@ -2,7 +2,7 @@
 hide: [toc, navigation]
 ---
 
-<div class="course-home" markdown="1">
+<div class="course-home landing" markdown="1">
 
 <p class="eyebrow">Ning Zhang Lab &nbsp; / &nbsp; Research tools</p>
 
@@ -10,12 +10,12 @@ hide: [toc, navigation]
 
 Turn a reading question into a note you can keep. No GitHub account required.
 
-<div class="spread">
+[Edit a reading note](start-here/practice.md){ .primary }
+
+<div class="spread specimen">
 <div class="sheet"><span class="eyebrow">What you type</span><pre class="original"><code>{{SOURCE}}</code></pre></div>
 <div class="sheet"><span class="eyebrow">What you see</span>{{RESULT}}</div>
 </div>
-
-[Edit a reading note](start-here/practice.md){ .primary }
 
 Read the example or change the title yourself. Nothing to install.
 

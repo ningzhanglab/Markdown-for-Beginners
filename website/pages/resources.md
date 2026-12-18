@@ -1,3 +1,5 @@
+<p class="eyebrow">Markdown for Research Notes · Resources</p>
+
 # Resources
 
 [Getting Started](start-here/practice.md) · [Go Deeper](deep.md)
