@@ -36,6 +36,6 @@ Open the file from your new folder in a text editor. Seeing the hash marks is no
 
 ## Stop here or keep a version
 
-Your note is ready for your next seminar. Sharing is optional. In **GitHub for Research**, follow the History example. If working locally, put a copy in a fresh practice repository, check the changed lines, record *Add first note* and look for it in History. A local record does not require uploading this note. You can also follow Mia’s separate example without bringing a file.
+Your note is ready for your next seminar. Sharing is optional. In **GitHub for Research**, [follow the History example](https://ningzhanglab.github.io/Github-for-Beginners/#step-5). If working locally, put a copy in a fresh practice repository, check the changed lines, record *Add first note* and look for it in History. A local record does not require uploading this note. You can also follow Mia’s separate example without bringing a file.
 
 [Previous · Read research instructions](Markdown_Read_Instructions.md) · [More practice](Markdown_Practice_Exercises.md)

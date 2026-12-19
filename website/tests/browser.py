@@ -28,7 +28,7 @@ with sync_playwright() as pw:
                 expect(page.locator("article a.primary")).to_be_in_viewport()
             if name == "lesson":
                 expect(page.locator("#source")).to_have_value(note)
-                expect(page.locator("#starter option")).to_have_count(7)
+                expect(page.locator("#starter option")).to_have_count(9)
             if width in [390, 1440]:
                 page.screenshot(path=shots / f"{name}-{width}.png", full_page=True)
             assert page.evaluate("document.documentElement.scrollWidth <= innerWidth + 1"), (width, path)
@@ -91,11 +91,21 @@ with sync_playwright() as pw:
         delayed.goto(editor, wait_until="domcontentloaded")
     delayed.locator("#source").fill(edited)
     waiting[0].continue_()
-    expect(delayed.locator("#starter option")).to_have_count(7)
+    expect(delayed.locator("#starter option")).to_have_count(9)
     expect(delayed.locator("#source")).to_have_value(edited)
     delayed.on("dialog", lambda d: d.accept())
     delayed.select_option("#starter", "2")
     expect(delayed.locator("#source")).to_have_value(
         Path("03_Markdown_Templates/Markdown_Template_02_Research_Notes.md").read_text())
+    for key, name in [("brief", "instructions.md"), ("readme", "README.md")]:
+        example = browser.new_page()
+        example.goto(editor + "?example=" + key)
+        expect(example.locator("#example-guide")).to_contain_text(name)
+        example.evaluate("window.showSaveFilePicker = undefined")
+        with example.expect_download() as download:
+            example.click("#save")
+        assert download.value.suggested_filename == name
+        example.close()
+
     browser.close()
 http.shutdown()

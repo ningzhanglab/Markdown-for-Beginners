@@ -254,6 +254,15 @@ A hash introduces a heading, double stars make **bold text**, a dash starts a li
     starters = [{"label": "Reading note", "text": note}]
     for label, _, src in TEMPLATES:
         starters.append({"label": f"Template: {label}", "text": read(src)})
+    starters.extend([
+        {"label": "AI instructions · instructions.md", "id": "brief", "text":
+         "# Chart request\n\n## Question\nDo people live longer in richer countries?\n\n"
+         "## Evidence to find\n- A scatter plot for 2007 with one point per country\n\n"
+         "## Limits\n- Only the question is available. Do not invent results or infer causation.\n"},
+        {"label": "Project overview · README.md", "id": "readme", "text":
+         "# Seminar project\n\nRead `notes.md` for the question.\n\n"
+         "## Before sharing\n- [ ] Check the chart year and source.\n"},
+    ])
     write("assets/starters.json", json.dumps(starters, ensure_ascii=False, indent=1))
 
     # static assets
