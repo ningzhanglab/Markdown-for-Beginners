@@ -13,7 +13,7 @@ assert note in Path("README.md").read_text()
 examples = json.loads((docs / "assets/starters.json").read_text())
 templates = sorted(Path("03_Markdown_Templates").glob("Markdown_Template*.md"))
 assert len(templates) == 6
-assert [x["text"] for x in examples] == [note] + [p.read_text() for p in templates]
+assert [x["text"] for x in examples[:7]] == [note] + [p.read_text() for p in templates]
 pdfs = list(Path(".").glob("0*/*.pdf"))
 assert len(pdfs) >= 12
 for p in pdfs:
@@ -23,4 +23,5 @@ deep = (docs / "deep.md").read_text()
 assert set(map(int, re.findall(r"beginner-handbook.md#(\d+)-", deep))) == set(range(1, 75))
 for page in docs.rglob("*.md"):
     assert "{{SOURCE}}" not in page.read_text()
-print("Course sources, 74 sections, seven starters and printable downloads agree.")
+assert [x["id"] for x in examples[7:]] == ["brief", "readme"]
+print("Course sources, 74 sections, nine starters and printable downloads agree.")

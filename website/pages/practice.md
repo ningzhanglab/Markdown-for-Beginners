@@ -8,7 +8,10 @@ hide: [toc, navigation]
 
 # Edit a reading note
 
-You have a seminar tomorrow. Change **Reading note** to **Seminar note** on the first line. Keep the `#` and the space. Only the title should change.
+<div class="actions" id="examples" hidden><label for="starter">Try another example</label><select id="starter"></select></div>
+<p id="example-guide" role="status"></p>
+
+**Reading note exercise.** You have a seminar tomorrow. Change **Reading note** to **Seminar note** on the first line. Keep the `#` and the space. Only the title should change.
 
 <div class="spread" id="practice">
 <div class="sheet">
@@ -24,11 +27,20 @@ You have a seminar tomorrow. Change **Reading note** to **Seminar note** on the 
 </div>
 <p id="message" role="status">Select the source to copy it manually. The example above is readable without scripts.</p>
 
-Copying only puts text on your clipboard. Save it as `notes.md` in a new folder before leaving. **This page does not save drafts.** Use the teaching example here and keep confidential notes on your computer.
+Copying only puts text on your clipboard. For the reading note, save it as `notes.md` in a new folder before leaving. **This page does not save drafts.** Use the teaching example here and keep confidential notes on your computer.
 
 [How to save on Mac or Windows (opens a new tab)](save.md){ target="_blank" rel="noopener" } · [Open the original note](first-note.md)
 
-<div class="actions" id="examples" hidden><label for="starter">Try another example</label><select id="starter"></select></div>
+
+## Three files you may meet in research
+
+| Example | Read it like this | Change one thing |
+|---|---|---|
+| [Reading note](?example=note#practice) | The heading names the topic. A dash introduces evidence. | Rename the note and keep the year. |
+| [AI instructions](?example=brief#practice) | The Limits section sets boundaries. An assistant must receive the text to use it. | Add `- Flag missing sources.` |
+| [Project overview](?example=readme#practice) | Backticks identify a file. A box marks unfinished work. | Add a short description of your project. |
+
+Use **Try another example** above to switch in place. Save your current work first. Coming from AI? Copy the question, evidence and limits into a fresh reading note, save as `notes.md` and [compare saved versions in GitHub](https://ningzhanglab.github.io/Github-for-Beginners/#step-5). If examples do not load, use the Limits example below.
 
 ## Read the note
 

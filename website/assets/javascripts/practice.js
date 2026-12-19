@@ -87,17 +87,34 @@
   });
   fetch(new URL("starters.json", base)).then(r => r.json()).then(starters => {
     if (starters[0].text !== initial) throw Error("Example mismatch");
-    starters.forEach((item, i) => starter.add(new Option(item.label, i)));
+    starters.forEach((item, i) => {
+      const option = new Option(item.label, i);
+      option.dataset.kind = item.id || "note";
+      starter.add(option);
+    });
     document.getElementById("examples").hidden = false;
+    const requested = new URLSearchParams(location.search).get("example");
+    const guide = document.getElementById("example-guide");
+    function showExample(index) {
+      current = index;
+      starter.value = String(index);
+      baseline = starters[index].text;
+      source.value = baseline;
+      guide.textContent = starters[index].id === "brief"
+        ? "Find Limits. Keep 2007 and add one instruction about missing evidence. Save as instructions.md."
+        : starters[index].id === "readme"
+        ? "Backticks mark a filename. Change the project title. Save as README.md."
+        : "Read the selected example. Switch back to Reading note for the title exercise.";
+      update();
+    }
+    const index = starters.findIndex(item => item.id === requested);
+    if (index > 0 && !dirty()) showExample(index);
     starter.addEventListener("change", function () {
       if (dirty() && !window.confirm("Replace your edits? Cancel to save a copy first.")) {
         starter.value = current;
         return;
       }
-      current = Number(starter.value);
-      baseline = starters[current].text;
-      source.value = baseline;
-      update();
+      showExample(Number(starter.value));
       status.textContent = "Example loaded. Save your edits before leaving.";
     });
   }).catch(() => { status.textContent = "Other examples unavailable. You can still save this note."; });
@@ -109,10 +126,14 @@
     status.textContent = "Live preview unavailable. Compare the example and save your text before reloading.";
   });
 
+  function filename() {
+    return {"brief": "instructions.md", "readme": "README.md"}[starter.selectedOptions[0]?.dataset.kind] || "notes.md";
+  }
+
   copyBtn.addEventListener("click", async function () {
     try {
       await navigator.clipboard.writeText(source.value);
-      status.textContent = "Copied to the clipboard. Paste into a text editor and save as notes.md.";
+      status.textContent = "Copied to the clipboard. Paste into a text editor and save as " + filename() + ".";
     } catch (_) {
       source.focus();
       source.select();
@@ -124,7 +145,7 @@
     const file = new Blob([source.value], {type: "text/markdown;charset=utf-8"});
     try {
       if (window.showSaveFilePicker) {
-        const handle = await window.showSaveFilePicker({suggestedName: "notes.md"});
+        const handle = await window.showSaveFilePicker({suggestedName: filename()});
         const writer = await handle.createWritable();
         await writer.write(file);
         await writer.close();
@@ -133,7 +154,7 @@
       } else {
         const link = document.createElement("a");
         link.href = URL.createObjectURL(file);
-        link.download = "notes.md";
+        link.download = filename();
         link.click();
         setTimeout(() => URL.revokeObjectURL(link.href), 30000);
         status.textContent = "Check your downloads. Reopen the new copy before closing this page.";
