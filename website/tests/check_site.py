@@ -38,6 +38,8 @@ for name, ids in json.loads(Path("website/tests/legacy_anchors.json").read_text(
 for name, page in pages.items():
     if name == "404.html":
         continue
+    # one "next" only: the course path, not the theme's menu-order footer
+    assert "md-footer__link" not in (site / name).read_text(), (name, "theme footer pager")
     assert page.h1 == 1, (name, "h1", page.h1)
     duplicated = {i for i in page.ids if page.ids.count(i) > 1}
     assert not duplicated, (name, duplicated)
