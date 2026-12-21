@@ -1,5 +1,7 @@
 # Write a README someone else can follow
 
+<!-- margin: term | README | The first file a visitor opens. Say what the folder is for and what is unfinished. -->
+
 *Beginner · Finish on your own*
 
 A **README** is the file that explains a folder. This is the last beginner step: you write it without copying a finished one.
@@ -56,5 +58,7 @@ Do people live longer in richer countries? A practice project.
 Yours can differ. A reader should learn what the folder is for and what is unfinished.
 
 </details>
+
+**In one line.** A good README lets someone else find the files and see what is left to do.
 
 **Where next:** [Data dictionary](Markdown_Data_Dictionary.md) · [README example with a blank copy](../07_Examples/project-readme.md)

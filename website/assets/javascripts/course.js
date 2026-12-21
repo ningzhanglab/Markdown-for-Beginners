@@ -163,10 +163,35 @@
     });
   }
 
+  // Margin cards written for this page replace the shell's generic ones.
+  function margins(root) {
+    const cards = Array.from(document.querySelectorAll(".page-margin"));
+    const notes = root.querySelector("#notes");
+    if (!cards.length || !notes) return;
+    notes.querySelectorAll(".note, .m:not(.m-connect)").forEach((el) => el.remove());
+    cards.forEach((source) => {
+      const { kind, title } = source.dataset;
+      const text = source.textContent.replace(/`/g, "");
+      if (kind === "myth") {
+        const card = node("details", "", { class: "m m-myth card own" });
+        const head = node("summary");
+        head.append(node("span", "Common mistake", { class: "m-lbl" }), node("b", title));
+        card.append(head, node("div", text, { class: "body" }));
+        notes.append(card);
+      } else {
+        const card = node("div", "", { class: "note own" + (kind === "term" ? " term" : "") });
+        card.append(node("span", kind === "term" ? "Key term" : "Tip", { class: "lbl" }),
+          node("b", title), document.createTextNode(" · " + text));
+        notes.append(card);
+      }
+    });
+  }
+
   function enhance(host, data) {
     const root = host.shadowRoot;
     const standalone = !document.querySelector("script[data-textbook]");
     sequence(root, data);
+    margins(root);
     if (standalone) {
       const nav = root.querySelector(".topnav");
       if (nav) {
@@ -186,7 +211,7 @@
     // course-wide margin cards that do not belong to the page.
     const lookup = /^(topics|reference)\//.test(relative());
     if (lookup || document.getElementById("source")) {
-      const hidden = ".head-split,.facts,.lede" + (lookup ? ",#notes .m:not(.m-connect)" : "");
+      const hidden = ".head-split,.facts,.lede" + (lookup ? ",#notes .m:not(.m-connect):not(.own)" : "");
       root.append(node("style", hidden + "{display:none!important}"));
     }
   }

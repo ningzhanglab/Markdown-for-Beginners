@@ -169,6 +169,30 @@ with sync_playwright() as pw:
     plain.locator("details.contents summary").click()
     expect(plain.locator("details.contents li")).to_have_count(74)
 
+    # every "try it" box can be repaired, and starting over restores it
+    page = browser.new_page(viewport={"width": 1280, "height": 850})
+    for path, repaired in [
+        ("learn/headings/", "# Reading note"),
+        ("topics/tables/", "| a | b |\n|---|---|\n| 1 | 2 |"),
+        ("topics/code/", "```python\nx\n```\n\nThis sentence is not code."),
+    ]:
+        page.goto(root + path)
+        box = page.locator("article .try").first
+        broken = box.locator("textarea").input_value()
+        expect(box.locator(".try-status")).to_be_empty()
+        box.locator("textarea").fill(repaired)
+        expect(box.locator(".try-status")).to_contain_text("✓")
+        box.get_by_role("button", name="Start over").click()
+        expect(box.locator("textarea")).to_have_value(broken)
+        expect(box.locator(".try-status")).to_be_empty()
+        expect(page.locator("article h1")).to_have_count(1)
+    page.goto(root + "learn/headings/")
+    expect(page.locator("econ-reader #notes")).to_contain_text("More # makes a bigger title")
+    expect(page.locator("econ-reader #notes .m-views")).to_have_count(0)
+    plain = browser.new_page(java_script_enabled=False)
+    plain.goto(root + "learn/headings/")
+    expect(plain.locator("article .try pre")).to_contain_text("#Reading note")
+
     # body text, fold-outs and code comments stay readable in both themes
     ratio = """el => {
       const rgb = c => c.match(/[\\d.]+/g).map(Number);

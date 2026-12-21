@@ -1,5 +1,7 @@
 # Images and relative paths
 
+<!-- margin: term | Alt text | The words in [ ] after !. They stand in for the picture. -->
+
 <!-- handbook: 14, 29, 48, 49, 60 -->
 
 ```markdown

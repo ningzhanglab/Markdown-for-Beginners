@@ -1,5 +1,8 @@
 # Point to a file or a figure
 
+<!-- margin: term | Relative path | The route from the folder of this note to the file. It survives moving the whole project. -->
+<!-- margin: myth | It works on my computer, so it works | A path starting with a drive letter or your home folder exists only on your computer. -->
+
 *Beginner · Links, images and relative paths*
 
 Your note mentions a chart. A reader should be able to open it, today and after you move the whole project.
@@ -25,6 +28,13 @@ Read the [source list](sources.md).
 ```
 
 **What you see:** a link labelled *source list*, then the picture. The words in `[ ]` after `!` describe the picture for readers who cannot see it.
+
+**Fix it here.** This link shows its punctuation. Make it a link.
+
+<!-- try: a[href] | Now it is a link: no space between ] and (. -->
+```markdown
+Read the [source list] (sources.md).
+```
 
 The path `figures/life-2007.png` starts from the folder that holds `notes.md`. This is a **relative path**. It keeps working when you move `seminar-practice` as a whole.
 
@@ -56,5 +66,7 @@ Your note is in `seminar-practice/notes/`, and `sources.md` is one level up. Wri
 ```
 
 </details>
+
+**In one line.** `[words](path)` links, `![description](path)` shows a picture, and the path starts from the note.
 
 **Next:** [Code and small tables](Markdown_Code_and_Tables.md) · [Quick answer: paths and images](../05_Topics/paths-and-images.md)

@@ -116,3 +116,18 @@ body[data-md-color-scheme=slate] {
 .md-typeset details > summary::after { top:10px; right:0 }
 .md-typeset details, .md-typeset summary { color:var(--ink) }
 body[data-md-color-scheme] .md-typeset { --md-code-hl-comment-color:var(--soft); --md-code-hl-generic-color:var(--soft) }
+
+/* "Try it" boxes and one-line recaps. */
+.md-typeset .try { margin:1em 0 1.5em }
+.try-grid { display:grid; grid-template-columns:repeat(auto-fit, minmax(min(100%, 13rem), 1fr)); gap:12px }
+.try-grid > div { min-width:0; border:1px solid var(--line); border-radius:10px; padding:10px 12px; background:var(--sheet) }
+.try-grid label, .try-label { display:block; font-weight:600; font-size:.7rem; color:var(--soft); margin-bottom:6px }
+.try textarea { width:100%; border:1px solid var(--soft); border-radius:6px; padding:8px; background:var(--sheet); color:var(--ink);
+  font:.75rem/1.6 var(--md-code-font-family, monospace); resize:vertical }
+.try-preview { overflow-x:auto }
+.try-preview > :first-child { margin-top:0 }
+.md-typeset .try-status { min-height:1.5em; margin:.4em 0; font-weight:600; color:var(--action) }
+.try.fixed .try-grid > div:last-child { border-color:var(--action) }
+.try button { min-height:44px; padding:0 14px; border:1px solid var(--line); border-radius:8px; background:none; color:var(--action); cursor:pointer }
+.md-typeset .recap { border-left:2px solid var(--action); padding:4px 0 4px 16px }
+@media print { .try button, .try-status { display:none !important } }

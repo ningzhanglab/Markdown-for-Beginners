@@ -1,5 +1,8 @@
 # What does each column mean?
 
+<!-- margin: term | Unit of observation | What one row stands for: here, one person. -->
+<!-- margin: myth | A blank and -99 are the same | They are the same only if you write that rule down and apply it before you calculate. -->
+
 *Intermediate · Data dictionary*
 
 A data dictionary lists the variables in a file: name, meaning, unit and how missing values are marked. You need headings and tables from the beginner path.
@@ -66,5 +69,7 @@ Add a column **Source**. Then add the variable `region`, with categories `north|
 The row needs one cell for every column, so the header and the dash row need a fifth column too.
 
 </details>
+
+**In one line.** For every column write its meaning, unit and how a missing value looks.
 
 **Next:** [Notes across several files](Markdown_Research_Folder.md) · [Example with a blank copy](../07_Examples/data-dictionary.md)

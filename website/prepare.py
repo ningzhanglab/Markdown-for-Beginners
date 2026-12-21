@@ -358,6 +358,36 @@ def with_contents(body, sections):
     return title + "\n" + block + rest
 
 
+def with_widgets(body):
+    """Turn the comments that GitHub ignores into "try it" boxes, margin cards
+    and recaps."""
+
+    def box(found):
+        check, done = found.group(1), found.group(2)
+        data = (
+            f' data-check="{html.escape(check)}" data-done="{html.escape(done)}"'
+            if check
+            else ""
+        )
+        return f'<div class="try"{data} markdown="1">\n\n{found.group(3)}\n\n</div>'
+
+    def card(found):
+        kind, title, text = (html.escape(part.strip()) for part in found.groups())
+        return (
+            f'<div class="page-margin" data-kind="{kind}" data-title="{title}" '
+            f"hidden data-search-exclude data-pagefind-ignore>{text}</div>\n"
+        )
+
+    body = re.sub(
+        r"<!-- try(?:: (.+?) \| (.+?))? -->\n((`{3,4})[a-z]*\n.*?\n\4)(?=\n)",
+        box,
+        body,
+        flags=re.S,
+    )
+    body = re.sub(r"<!-- margin: (\w+) \| ([^|]+) \| (.+?) -->\n", card, body)
+    return re.sub(r"^(\*\*In one line\.\*\* .*)$", r"\1\n{ .recap }", body, flags=re.M)
+
+
 def search_index(catalog, sections):
     keys = ("id", "path", "title", "kind", "summary", "aliases", "literals")
     handbook = [
@@ -402,7 +432,7 @@ def main():
         body = demo_headings(body)
         if src in SECTIONED:
             body = demote(body, title if SECTIONED[src] else None)
-        body = course_links(body, src, page)
+        body = with_widgets(course_links(body, src, page))
         if page == "handbooks/beginner-handbook.md":
             body = with_contents(body, sections)
         if page == "reference/index.md":

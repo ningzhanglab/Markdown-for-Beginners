@@ -1,5 +1,8 @@
 # Math
 
+<!-- margin: term | Display math | Formulas between $$ get their own line. -->
+<!-- margin: myth | A $ is only a dollar sign | Two prices on one line can be read as a formula. Write \$5. -->
+
 <!-- handbook: 19, 20, 46 -->
 
 ```markdown

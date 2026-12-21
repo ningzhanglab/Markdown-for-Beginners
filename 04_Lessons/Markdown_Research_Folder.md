@@ -1,5 +1,7 @@
 # Keep a project in several short files
 
+<!-- margin: term | Heading link | `file.md#question` jumps to the heading Question. Click it where the note will be read. -->
+
 *Intermediate · Linked notes*
 
 One long note becomes hard to scan. Split it, then link the parts.
@@ -48,5 +50,7 @@ Move `log.md` up into `study/`. Both of its links now point to the wrong place. 
 `../README.md` becomes `README.md`, and `reading.md#question` becomes `notes/reading.md#question`.
 
 </details>
+
+**In one line.** Short files plus relative links are easier to keep than one long note.
 
 **Next:** [Reading notes and research log](Markdown_Reading_Notes.md) · [Quick answer: links](../05_Topics/links.md)

@@ -1,5 +1,7 @@
 # Footnotes, front matter, citations and cross-references
 
+<!-- margin: term | Front matter | Settings between two --- lines at the very top of a file. -->
+
 <!-- handbook: 21, 23, 24, 25, 47 -->
 
 ```markdown
