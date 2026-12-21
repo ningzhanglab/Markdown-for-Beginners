@@ -88,7 +88,7 @@ Spaces inside the address break a link. Rename the file without spaces (best), o
 
 ## My table shows as plain text
 
-A table needs a separator row (dashes) under the header row, and a blank line before it.
+A table needs a separator row (dashes) under the header row. Put a blank line before it: some viewers need one.
 
 ```markdown
 | Name | Score |
@@ -111,6 +111,30 @@ Citations like `[@smith2024]` need Pandoc or Quarto with a bibliography file. Fo
 ## A small table appears at the top of my file on GitHub
 
 That is **front matter**: settings between two lines of `---` at the very top of the file. GitHub shows it as a table. It is not a mistake.
+
+## A nested list is flat
+
+The sub-item is not indented far enough for this viewer. Indent it under the text of the item above, trying two spaces and then four. Preview again.
+
+## A task box shows as `[ ]`
+
+The viewer does not support task lists. The note still reads correctly. Check that there is a space between the brackets and after them.
+
+## A footnote or front matter looks odd in the practice editor
+
+The practice preview does not support footnotes or front matter. It shows `[^1]` as typed and treats the `---` block as a divider and a heading. Check such files where they will be read.
+
+## A heading link does not jump
+
+Viewers build heading names differently, especially with punctuation or repeated headings. Open the page, copy the link from the heading itself and use that.
+
+## A diagram shows as code
+
+The viewer does not draw Mermaid. State the steps in words next to the block, or export an image.
+
+## Check the fix
+
+After any change: preview again, compare numbers and names with your source, save, close and reopen the file.
 
 ## Still stuck?
 

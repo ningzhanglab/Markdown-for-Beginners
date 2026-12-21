@@ -1,0 +1,1173 @@
+{
+ "schema": 1,
+ "tool": "markdown",
+ "items": [
+  {
+   "id": "markdown.overview",
+   "path": "index.html",
+   "title": "Markdown for Research Notes",
+   "kind": "overview",
+   "level": "all",
+   "summary": "What Markdown is for and where to start.",
+   "topics": [],
+   "aliases": [
+    "what is markdown",
+    "home"
+   ],
+   "literals": [
+    ".md"
+   ],
+   "requires": [],
+   "related": [],
+   "legacy": []
+  },
+  {
+   "id": "markdown.learn",
+   "path": "learn/",
+   "title": "Learn",
+   "kind": "overview",
+   "level": "all",
+   "summary": "Quick Start, Beginner, Intermediate and Advanced paths.",
+   "topics": [],
+   "aliases": [
+    "where do I start",
+    "course"
+   ],
+   "literals": [],
+   "requires": [],
+   "related": [],
+   "legacy": []
+  },
+  {
+   "id": "markdown.topics",
+   "path": "topics/",
+   "title": "Topics",
+   "kind": "overview",
+   "level": "all",
+   "summary": "Concepts grouped and listed A to Z.",
+   "topics": [],
+   "aliases": [],
+   "literals": [],
+   "requires": [],
+   "related": [],
+   "legacy": []
+  },
+  {
+   "id": "markdown.reference",
+   "path": "reference/",
+   "title": "Reference",
+   "kind": "reference",
+   "level": "all",
+   "summary": "Find a symbol, task or problem.",
+   "topics": [],
+   "aliases": [
+    "look up",
+    "how do I"
+   ],
+   "literals": [],
+   "requires": [],
+   "related": [],
+   "legacy": []
+  },
+  {
+   "id": "markdown.examples",
+   "path": "examples/",
+   "title": "Examples",
+   "kind": "example",
+   "level": "all",
+   "summary": "Finished files, blank copies and common mistakes.",
+   "topics": [],
+   "aliases": [
+    "template",
+    "sample"
+   ],
+   "literals": [],
+   "requires": [],
+   "related": [],
+   "legacy": []
+  },
+  {
+   "id": "markdown.practice",
+   "path": "start-here/practice/",
+   "title": "Edit a reading note",
+   "kind": "lesson",
+   "level": "beginner",
+   "summary": "Change one title and save the file.",
+   "topics": [
+    "quick-start"
+   ],
+   "aliases": [
+    "try markdown",
+    "editor",
+    "preview"
+   ],
+   "literals": [],
+   "requires": [],
+   "related": [],
+   "legacy": []
+  },
+  {
+   "id": "markdown.first-note",
+   "path": "start-here/first-note/",
+   "title": "Your first note",
+   "kind": "lesson",
+   "level": "beginner",
+   "summary": "A six-line research note.",
+   "topics": [
+    "quick-start"
+   ],
+   "aliases": [
+    "first file",
+    "new note"
+   ],
+   "literals": [
+    ".md"
+   ],
+   "requires": [],
+   "related": [],
+   "legacy": []
+  },
+  {
+   "id": "markdown.headings-lesson",
+   "path": "learn/headings/",
+   "title": "Why is my title showing a #?",
+   "kind": "lesson",
+   "level": "beginner",
+   "summary": "Write a title and sections, then break and repair one.",
+   "topics": [
+    "headings"
+   ],
+   "aliases": [
+    "title lesson"
+   ],
+   "literals": [],
+   "requires": [
+    "markdown.first-note"
+   ],
+   "related": [],
+   "legacy": []
+  },
+  {
+   "id": "markdown.organize",
+   "path": "start-here/organize/",
+   "title": "Organize your notes",
+   "kind": "lesson",
+   "level": "beginner",
+   "summary": "Turn a sentence into sections and tasks.",
+   "topics": [
+    "headings",
+    "lists"
+   ],
+   "aliases": [
+    "seminar note"
+   ],
+   "literals": [],
+   "requires": [],
+   "related": [],
+   "legacy": []
+  },
+  {
+   "id": "markdown.lists-lesson",
+   "path": "learn/lists/",
+   "title": "Turn a paragraph into a checklist",
+   "kind": "lesson",
+   "level": "beginner",
+   "summary": "Bullets, numbers, task boxes and bold.",
+   "topics": [
+    "lists"
+   ],
+   "aliases": [
+    "to do list"
+   ],
+   "literals": [],
+   "requires": [],
+   "related": [],
+   "legacy": []
+  },
+  {
+   "id": "markdown.links-images",
+   "path": "learn/links-and-images/",
+   "title": "Point to a file or a figure",
+   "kind": "lesson",
+   "level": "beginner",
+   "summary": "Links, images and relative paths.",
+   "topics": [
+    "links",
+    "paths"
+   ],
+   "aliases": [
+    "add a picture"
+   ],
+   "literals": [],
+   "requires": [],
+   "related": [],
+   "legacy": []
+  },
+  {
+   "id": "markdown.code-tables",
+   "path": "learn/code-and-tables/",
+   "title": "Show a command and a small table",
+   "kind": "lesson",
+   "level": "beginner",
+   "summary": "Backticks, code blocks and tables.",
+   "topics": [
+    "code",
+    "tables"
+   ],
+   "aliases": [],
+   "literals": [],
+   "requires": [],
+   "related": [],
+   "legacy": []
+  },
+  {
+   "id": "markdown.check-ai-edits",
+   "path": "start-here/instructions/",
+   "title": "Check an AI edit",
+   "kind": "lesson",
+   "level": "beginner",
+   "summary": "Find the instruction a rewrite removed.",
+   "topics": [
+    "ai"
+   ],
+   "aliases": [
+    "AI deleted text",
+    "review a rewrite"
+   ],
+   "literals": [],
+   "requires": [],
+   "related": [],
+   "legacy": []
+  },
+  {
+   "id": "markdown.save-reopen",
+   "path": "start-here/save/",
+   "title": "Save and reopen your note",
+   "kind": "lesson",
+   "level": "beginner",
+   "summary": "Save notes.md and find it again.",
+   "topics": [
+    "files"
+   ],
+   "aliases": [
+    "download",
+    "cannot find file",
+    "save as"
+   ],
+   "literals": [
+    "notes.md",
+    "notes.md.txt"
+   ],
+   "requires": [],
+   "related": [],
+   "legacy": []
+  },
+  {
+   "id": "markdown.readme-lesson",
+   "path": "learn/finish-a-readme/",
+   "title": "Write a README on your own",
+   "kind": "lesson",
+   "level": "beginner",
+   "summary": "Finish a small project file without copying.",
+   "topics": [
+    "files"
+   ],
+   "aliases": [
+    "readme"
+   ],
+   "literals": [
+    "README.md"
+   ],
+   "requires": [],
+   "related": [],
+   "legacy": []
+  },
+  {
+   "id": "markdown.data-dictionary",
+   "path": "learn/data-dictionary/",
+   "title": "Data dictionary",
+   "kind": "lesson",
+   "level": "intermediate",
+   "summary": "Record variable names, units and missing codes.",
+   "topics": [
+    "tables",
+    "data"
+   ],
+   "aliases": [
+    "codebook",
+    "variable list",
+    "missing values"
+   ],
+   "literals": [
+    "-99"
+   ],
+   "requires": [],
+   "related": [],
+   "legacy": []
+  },
+  {
+   "id": "markdown.research-folder",
+   "path": "learn/research-folder/",
+   "title": "Notes across several files",
+   "kind": "lesson",
+   "level": "intermediate",
+   "summary": "Split a project into linked notes.",
+   "topics": [
+    "links",
+    "paths"
+   ],
+   "aliases": [
+    "multiple files",
+    "folder"
+   ],
+   "literals": [],
+   "requires": [],
+   "related": [],
+   "legacy": []
+  },
+  {
+   "id": "markdown.research-log",
+   "path": "learn/reading-notes/",
+   "title": "Reading notes and research log",
+   "kind": "lesson",
+   "level": "intermediate",
+   "summary": "Keep the paper's claim apart from your view.",
+   "topics": [
+    "research"
+   ],
+   "aliases": [
+    "literature notes",
+    "research diary"
+   ],
+   "literals": [],
+   "requires": [],
+   "related": [],
+   "legacy": []
+  },
+  {
+   "id": "markdown.headings",
+   "path": "topics/headings/",
+   "title": "Headings",
+   "kind": "topic",
+   "level": "beginner",
+   "summary": "Titles and section levels.",
+   "topics": [
+    "headings"
+   ],
+   "aliases": [
+    "title",
+    "heading not working",
+    "outline",
+    "#Title"
+   ],
+   "literals": [
+    "#",
+    "##",
+    "###"
+   ],
+   "requires": [],
+   "related": [],
+   "legacy": []
+  },
+  {
+   "id": "markdown.paragraphs-and-line-breaks",
+   "path": "topics/paragraphs-and-line-breaks/",
+   "title": "Paragraphs and line breaks",
+   "kind": "topic",
+   "level": "beginner",
+   "summary": "Blank lines and hard breaks.",
+   "topics": [
+    "paragraphs-and-line-breaks"
+   ],
+   "aliases": [
+    "line break",
+    "new line",
+    "lines run together",
+    "new paragraph"
+   ],
+   "literals": [
+    "\\",
+    "<br>"
+   ],
+   "requires": [],
+   "related": [],
+   "legacy": []
+  },
+  {
+   "id": "markdown.emphasis",
+   "path": "topics/emphasis/",
+   "title": "Bold, italic and strikethrough",
+   "kind": "topic",
+   "level": "beginner",
+   "summary": "Emphasis marks.",
+   "topics": [
+    "emphasis"
+   ],
+   "aliases": [
+    "bold not working",
+    "italics",
+    "cross out"
+   ],
+   "literals": [
+    "**",
+    "*",
+    "~~",
+    "_"
+   ],
+   "requires": [],
+   "related": [],
+   "legacy": []
+  },
+  {
+   "id": "markdown.lists",
+   "path": "topics/lists/",
+   "title": "Lists and task boxes",
+   "kind": "topic",
+   "level": "beginner",
+   "summary": "Bullets, numbers, nesting and checkboxes.",
+   "topics": [
+    "lists"
+   ],
+   "aliases": [
+    "checkbox",
+    "to-do",
+    "nested list",
+    "list not working"
+   ],
+   "literals": [
+    "- [ ]",
+    "- [x]",
+    "-",
+    "1."
+   ],
+   "requires": [],
+   "related": [],
+   "legacy": []
+  },
+  {
+   "id": "markdown.links",
+   "path": "topics/links/",
+   "title": "Links",
+   "kind": "topic",
+   "level": "beginner",
+   "summary": "Web, file and heading links.",
+   "topics": [
+    "links"
+   ],
+   "aliases": [
+    "hyperlink",
+    "anchor",
+    "link not working",
+    "URL"
+   ],
+   "literals": [
+    "[]()",
+    "[label](url)",
+    "(#"
+   ],
+   "requires": [],
+   "related": [],
+   "legacy": []
+  },
+  {
+   "id": "markdown.paths-images",
+   "path": "topics/paths-and-images/",
+   "title": "Images and relative paths",
+   "kind": "topic",
+   "level": "beginner",
+   "summary": "Show a figure and keep it working after a move.",
+   "topics": [
+    "paths-and-images"
+   ],
+   "aliases": [
+    "broken image",
+    "missing picture",
+    "relative path",
+    "figure"
+   ],
+   "literals": [
+    "![]()",
+    "../",
+    "![alt](path)"
+   ],
+   "requires": [],
+   "related": [],
+   "legacy": []
+  },
+  {
+   "id": "markdown.code",
+   "path": "topics/code/",
+   "title": "Inline code and code blocks",
+   "kind": "topic",
+   "level": "beginner",
+   "summary": "Show text exactly as typed.",
+   "topics": [
+    "code"
+   ],
+   "aliases": [
+    "code fence",
+    "everything is grey",
+    "three backticks",
+    "monospace"
+   ],
+   "literals": [
+    "```",
+    "`",
+    "~~~"
+   ],
+   "requires": [],
+   "related": [],
+   "legacy": []
+  },
+  {
+   "id": "markdown.tables",
+   "path": "topics/tables/",
+   "title": "Tables",
+   "kind": "topic",
+   "level": "beginner",
+   "summary": "Make a small table and fix one that fails.",
+   "topics": [
+    "tables"
+   ],
+   "aliases": [
+    "table not working",
+    "pipe",
+    "alignment",
+    "columns",
+    "table shows as plain text"
+   ],
+   "literals": [
+    "|",
+    "\\|",
+    "|---|",
+    ":---:"
+   ],
+   "requires": [],
+   "related": [],
+   "legacy": []
+  },
+  {
+   "id": "markdown.escaping",
+   "path": "topics/escaping/",
+   "title": "Symbols, quotes and dividers",
+   "kind": "topic",
+   "level": "intermediate",
+   "summary": "Show a symbol literally; quote; divide.",
+   "topics": [
+    "escaping"
+   ],
+   "aliases": [
+    "escape",
+    "backslash",
+    "blockquote",
+    "horizontal rule"
+   ],
+   "literals": [
+    "\\#",
+    "\\*",
+    ">",
+    "---"
+   ],
+   "requires": [],
+   "related": [],
+   "legacy": []
+  },
+  {
+   "id": "markdown.math",
+   "path": "topics/math/",
+   "title": "Math",
+   "kind": "topic",
+   "level": "advanced",
+   "summary": "Inline and display equations.",
+   "topics": [
+    "math"
+   ],
+   "aliases": [
+    "equation",
+    "formula",
+    "LaTeX",
+    "dollar signs"
+   ],
+   "literals": [
+    "$",
+    "$$",
+    "\\bar{x}"
+   ],
+   "requires": [],
+   "related": [],
+   "legacy": []
+  },
+  {
+   "id": "markdown.academic-extensions",
+   "path": "topics/academic-extensions/",
+   "title": "Footnotes, front matter, citations",
+   "kind": "topic",
+   "level": "advanced",
+   "summary": "Extensions for academic writing.",
+   "topics": [
+    "academic-extensions"
+   ],
+   "aliases": [
+    "footnote",
+    "YAML",
+    "citation",
+    "cross-reference",
+    "bibliography"
+   ],
+   "literals": [
+    "[^1]",
+    "[@key]",
+    "---"
+   ],
+   "requires": [],
+   "related": [],
+   "legacy": []
+  },
+  {
+   "id": "markdown.html-comments",
+   "path": "topics/html-comments/",
+   "title": "HTML, comments and collapsible sections",
+   "kind": "topic",
+   "level": "advanced",
+   "summary": "What is hidden is not private.",
+   "topics": [
+    "html-comments"
+   ],
+   "aliases": [
+    "comment",
+    "details",
+    "hidden text",
+    "privacy"
+   ],
+   "literals": [
+    "<!--",
+    "<details>"
+   ],
+   "requires": [],
+   "related": [],
+   "legacy": []
+  },
+  {
+   "id": "markdown.diagrams",
+   "path": "topics/diagrams/",
+   "title": "Diagrams with Mermaid",
+   "kind": "topic",
+   "level": "advanced",
+   "summary": "Small flowcharts with a text fallback.",
+   "topics": [
+    "diagrams"
+   ],
+   "aliases": [
+    "flowchart",
+    "mermaid",
+    "graph"
+   ],
+   "literals": [
+    "```mermaid",
+    "graph LR",
+    "-->"
+   ],
+   "requires": [],
+   "related": [],
+   "legacy": []
+  },
+  {
+   "id": "markdown.flavors",
+   "path": "topics/flavors/",
+   "title": "Renderers and flavors",
+   "kind": "topic",
+   "level": "advanced",
+   "summary": "Why a file looks different elsewhere.",
+   "topics": [
+    "flavors"
+   ],
+   "aliases": [
+    "GitHub",
+    "VS Code",
+    "Obsidian",
+    "Quarto",
+    "Pandoc",
+    "Word",
+    "looks different"
+   ],
+   "literals": [
+    "GFM",
+    "CommonMark"
+   ],
+   "requires": [],
+   "related": [],
+   "legacy": []
+  },
+  {
+   "id": "markdown.quick-card",
+   "path": "reference/quick-card/",
+   "title": "Quick card",
+   "kind": "reference",
+   "level": "all",
+   "summary": "Two printed pages of syntax and fixes.",
+   "topics": [],
+   "aliases": [
+    "cheat sheet",
+    "cheatsheet",
+    "summary"
+   ],
+   "literals": [],
+   "requires": [],
+   "related": [],
+   "legacy": []
+  },
+  {
+   "id": "markdown.renderers",
+   "path": "reference/renderers/",
+   "title": "Renderer comparison",
+   "kind": "reference",
+   "level": "advanced",
+   "summary": "What was tested where.",
+   "topics": [],
+   "aliases": [
+    "compatibility",
+    "does GitHub support"
+   ],
+   "literals": [],
+   "requires": [],
+   "related": [],
+   "legacy": []
+  },
+  {
+   "id": "markdown.cheat-simple",
+   "path": "cheat-sheets/simple/",
+   "title": "Syntax by example",
+   "kind": "reference",
+   "level": "beginner",
+   "summary": "Each basic mark with an example.",
+   "topics": [],
+   "aliases": [
+    "simple cheat sheet"
+   ],
+   "literals": [],
+   "requires": [],
+   "related": [],
+   "legacy": []
+  },
+  {
+   "id": "markdown.cheat-advanced",
+   "path": "cheat-sheets/advanced/",
+   "title": "Advanced cheat sheet",
+   "kind": "reference",
+   "level": "advanced",
+   "summary": "Paths, citations, math and research patterns.",
+   "topics": [],
+   "aliases": [],
+   "literals": [],
+   "requires": [],
+   "related": [],
+   "legacy": []
+  },
+  {
+   "id": "markdown.handbook",
+   "path": "handbooks/beginner-handbook/",
+   "title": "Complete handbook",
+   "kind": "reference",
+   "level": "all",
+   "summary": "All 74 sections in order.",
+   "topics": [],
+   "aliases": [
+    "manual",
+    "74 sections"
+   ],
+   "literals": [],
+   "requires": [],
+   "related": [],
+   "legacy": []
+  },
+  {
+   "id": "markdown.modules",
+   "path": "deep/",
+   "title": "Six modules",
+   "kind": "overview",
+   "level": "all",
+   "summary": "The handbook grouped into modules.",
+   "topics": [],
+   "aliases": [],
+   "literals": [],
+   "requires": [],
+   "related": [],
+   "legacy": []
+  },
+  {
+   "id": "markdown.setup",
+   "path": "handbooks/setup-and-editors/",
+   "title": "Setup and editors",
+   "kind": "reference",
+   "level": "all",
+   "summary": "Choose and set up an editor.",
+   "topics": [],
+   "aliases": [
+    "VS Code",
+    "HackMD",
+    "StackEdit",
+    "install"
+   ],
+   "literals": [],
+   "requires": [],
+   "related": [],
+   "legacy": []
+  },
+  {
+   "id": "markdown.troubleshooting",
+   "path": "start-here/troubleshooting/",
+   "title": "Common errors",
+   "kind": "error",
+   "level": "all",
+   "summary": "Symptom, check and fix.",
+   "topics": [],
+   "aliases": [
+    "troubleshooting",
+    "not working",
+    "looks wrong"
+   ],
+   "literals": [],
+   "requires": [],
+   "related": [],
+   "legacy": []
+  },
+  {
+   "id": "markdown.error-heading",
+   "path": "start-here/troubleshooting/#my-heading-shows-results-instead-of-a-heading",
+   "title": "My heading shows ##Results",
+   "kind": "error",
+   "level": "beginner",
+   "summary": "Check, fix and preview again.",
+   "topics": [
+    "errors"
+   ],
+   "aliases": [
+    "#Title",
+    "heading not working"
+   ],
+   "literals": [
+    "##Results",
+    "#Title"
+   ],
+   "requires": [],
+   "related": [],
+   "legacy": []
+  },
+  {
+   "id": "markdown.error-paragraphs",
+   "path": "start-here/troubleshooting/#two-paragraphs-run-together",
+   "title": "Two paragraphs run together",
+   "kind": "error",
+   "level": "beginner",
+   "summary": "Check, fix and preview again.",
+   "topics": [
+    "errors"
+   ],
+   "aliases": [
+    "no line break"
+   ],
+   "literals": [],
+   "requires": [],
+   "related": [],
+   "legacy": []
+  },
+  {
+   "id": "markdown.error-code-fence",
+   "path": "start-here/troubleshooting/#everything-after-one-point-turns-into-a-grey-code-box",
+   "title": "Everything turns into a code box",
+   "kind": "error",
+   "level": "beginner",
+   "summary": "Check, fix and preview again.",
+   "topics": [
+    "errors"
+   ],
+   "aliases": [
+    "unclosed fence",
+    "grey box"
+   ],
+   "literals": [
+    "```"
+   ],
+   "requires": [],
+   "related": [],
+   "legacy": []
+  },
+  {
+   "id": "markdown.error-image",
+   "path": "start-here/troubleshooting/#my-image-does-not-show",
+   "title": "My image does not show",
+   "kind": "error",
+   "level": "beginner",
+   "summary": "Check, fix and preview again.",
+   "topics": [
+    "errors"
+   ],
+   "aliases": [
+    "broken image"
+   ],
+   "literals": [
+    "![]()"
+   ],
+   "requires": [],
+   "related": [],
+   "legacy": []
+  },
+  {
+   "id": "markdown.error-link",
+   "path": "start-here/troubleshooting/#a-link-does-not-work",
+   "title": "A link does not work",
+   "kind": "error",
+   "level": "beginner",
+   "summary": "Check, fix and preview again.",
+   "topics": [
+    "errors"
+   ],
+   "aliases": [
+    "broken link"
+   ],
+   "literals": [
+    "%20"
+   ],
+   "requires": [],
+   "related": [],
+   "legacy": []
+  },
+  {
+   "id": "markdown.error-table",
+   "path": "start-here/troubleshooting/#my-table-shows-as-plain-text",
+   "title": "My table shows as plain text",
+   "kind": "error",
+   "level": "beginner",
+   "summary": "Check, fix and preview again.",
+   "topics": [
+    "errors"
+   ],
+   "aliases": [
+    "table not working",
+    "missing separator"
+   ],
+   "literals": [
+    "|---|"
+   ],
+   "requires": [],
+   "related": [],
+   "legacy": []
+  },
+  {
+   "id": "markdown.error-extension",
+   "path": "start-here/troubleshooting/#the-name-ends-in-mdtxt",
+   "title": "The name ends in .md.txt",
+   "kind": "error",
+   "level": "beginner",
+   "summary": "Check, fix and preview again.",
+   "topics": [
+    "errors"
+   ],
+   "aliases": [
+    "wrong extension"
+   ],
+   "literals": [
+    ".md.txt"
+   ],
+   "requires": [],
+   "related": [],
+   "legacy": []
+  },
+  {
+   "id": "markdown.exercises",
+   "path": "start-here/exercises/",
+   "title": "Practice exercises",
+   "kind": "lesson",
+   "level": "beginner",
+   "summary": "Ten short tasks with solutions.",
+   "topics": [],
+   "aliases": [
+    "practice"
+   ],
+   "literals": [],
+   "requires": [],
+   "related": [],
+   "legacy": []
+  },
+  {
+   "id": "markdown.glossary",
+   "path": "start-here/glossary/",
+   "title": "Glossary",
+   "kind": "glossary",
+   "level": "all",
+   "summary": "Plain meanings of words.",
+   "topics": [],
+   "aliases": [
+    "definition",
+    "what does it mean"
+   ],
+   "literals": [],
+   "requires": [],
+   "related": [],
+   "legacy": []
+  },
+  {
+   "id": "markdown.templates",
+   "path": "templates/",
+   "title": "Six templates",
+   "kind": "example",
+   "level": "beginner",
+   "summary": "Copy or download a starting file.",
+   "topics": [],
+   "aliases": [
+    "meeting notes",
+    "class notes",
+    "weekly plan"
+   ],
+   "literals": [],
+   "requires": [],
+   "related": [],
+   "legacy": []
+  },
+  {
+   "id": "markdown.example-project-readme",
+   "path": "examples/project-readme/",
+   "title": "Project README example",
+   "kind": "example",
+   "level": "all",
+   "summary": "Finished file, blank copy and a common mistake.",
+   "topics": [
+    "examples"
+   ],
+   "aliases": [],
+   "literals": [],
+   "requires": [],
+   "related": [],
+   "legacy": []
+  },
+  {
+   "id": "markdown.example-reading-card",
+   "path": "examples/reading-card/",
+   "title": "Reading card",
+   "kind": "example",
+   "level": "all",
+   "summary": "Finished file, blank copy and a common mistake.",
+   "topics": [
+    "examples"
+   ],
+   "aliases": [],
+   "literals": [],
+   "requires": [],
+   "related": [],
+   "legacy": []
+  },
+  {
+   "id": "markdown.example-interview-record",
+   "path": "examples/interview-record/",
+   "title": "Interview record",
+   "kind": "example",
+   "level": "all",
+   "summary": "Finished file, blank copy and a common mistake.",
+   "topics": [
+    "examples"
+   ],
+   "aliases": [],
+   "literals": [],
+   "requires": [],
+   "related": [],
+   "legacy": []
+  },
+  {
+   "id": "markdown.example-research-log",
+   "path": "examples/research-log/",
+   "title": "Research log example",
+   "kind": "example",
+   "level": "all",
+   "summary": "Finished file, blank copy and a common mistake.",
+   "topics": [
+    "examples"
+   ],
+   "aliases": [],
+   "literals": [],
+   "requires": [],
+   "related": [],
+   "legacy": []
+  },
+  {
+   "id": "markdown.example-data-dictionary",
+   "path": "examples/data-dictionary/",
+   "title": "Data dictionary example",
+   "kind": "example",
+   "level": "all",
+   "summary": "Finished file, blank copy and a common mistake.",
+   "topics": [
+    "examples"
+   ],
+   "aliases": [],
+   "literals": [],
+   "requires": [],
+   "related": [],
+   "legacy": []
+  },
+  {
+   "id": "markdown.example-analysis-plan",
+   "path": "examples/analysis-plan/",
+   "title": "Analysis plan",
+   "kind": "example",
+   "level": "all",
+   "summary": "Finished file, blank copy and a common mistake.",
+   "topics": [
+    "examples"
+   ],
+   "aliases": [],
+   "literals": [],
+   "requires": [],
+   "related": [],
+   "legacy": []
+  },
+  {
+   "id": "markdown.example-ai-instructions",
+   "path": "examples/ai-instructions/",
+   "title": "AI project instructions",
+   "kind": "example",
+   "level": "all",
+   "summary": "Finished file, blank copy and a common mistake.",
+   "topics": [
+    "examples"
+   ],
+   "aliases": [],
+   "literals": [],
+   "requires": [],
+   "related": [],
+   "legacy": []
+  }
+ ],
+ "paths": {
+  "quick": [
+   "markdown.practice",
+   "markdown.organize",
+   "markdown.check-ai-edits",
+   "markdown.save-reopen"
+  ],
+  "beginner": [
+   "markdown.first-note",
+   "markdown.headings-lesson",
+   "markdown.organize",
+   "markdown.lists-lesson",
+   "markdown.links-images",
+   "markdown.code-tables",
+   "markdown.check-ai-edits",
+   "markdown.save-reopen",
+   "markdown.readme-lesson"
+  ],
+  "intermediate": [
+   "markdown.escaping",
+   "markdown.links",
+   "markdown.data-dictionary",
+   "markdown.research-folder",
+   "markdown.research-log"
+  ],
+  "advanced": [
+   "markdown.math",
+   "markdown.academic-extensions",
+   "markdown.html-comments",
+   "markdown.diagrams",
+   "markdown.flavors"
+  ]
+ }
+}

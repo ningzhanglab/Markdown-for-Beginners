@@ -1,5 +1,7 @@
 # Start here
 
+This sheet teaches by example. For a two-page lookup, use the [quick card](../06_Reference/Markdown_Quick_Card.md).
+
 Markdown is **normal text with a few simple symbols for formatting**.
 
 A Markdown file usually ends in:
@@ -45,11 +47,15 @@ Windows/Linux: Ctrl + Shift + V
 
 ## It looks like this
 
+<!-- demo -->
+
 # Main title
 
 ## Section
 
 ### Smaller section
+
+<!-- /demo -->
 
 **Simple rule:** more `#` signs = smaller heading.
 

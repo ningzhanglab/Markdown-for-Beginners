@@ -208,6 +208,8 @@ Estimate the baseline specification.
 
 Rendered:
 
+<!-- demo -->
+
 # Research Notes
 
 Today I cleaned the county-level employment data.
@@ -215,6 +217,8 @@ Today I cleaned the county-level employment data.
 ## Next step
 
 Estimate the baseline specification.
+
+<!-- /demo -->
 
 You do **not** need any setup lines at the top. (Other systems, such as LaTeX, require a document class, package declarations, and `\begin{document}` before you can type a single sentence.)
 
@@ -235,10 +239,12 @@ Use `#` characters at the beginning of a line.
 
 **Rendered idea**
 
+<!-- demo -->
 # Level 1 heading
 ## Level 2 heading
 ### Level 3 heading
 #### Level 4 heading
+<!-- /demo -->
 
 For research notes, a practical hierarchy is:
 
@@ -302,7 +308,14 @@ Line one.
 Line two.
 ```
 
-(two spaces at the end of the first line), or in HTML-capable Markdown:
+(two spaces at the end of the first line). A backslash at the end of the line does the same in CommonMark and GitHub, and is easier to see:
+
+```markdown
+Line one.\
+Line two.
+```
+
+In HTML-capable Markdown you can also write:
 
 ```html
 Line one.<br>
@@ -633,6 +646,8 @@ Then your README can use:
 ![Main result](figures/main_result.png)
 ```
 
+Write alternative text that says what the figure shows, such as `Employment rate by year, 2000-2010`. Match capital letters and the extension exactly: `Result.PNG` and `result.png` are different files on many systems.
+
 ### Common mistake: wrong relative path
 
 If the Markdown file is in `notes/` but the figure is in the project-level `figures/` folder, you may need:
@@ -841,19 +856,21 @@ You can keep the footnote definition later in the file instead of interrupting t
 
 # 22. Comments That Do Not Render
 
-HTML comments are widely useful:
+HTML comments are left out of the formatted view:
 
 ```html
 <!-- TODO: verify sample size before sending to advisor. -->
 ```
 
-The comment remains in the source but normally does not appear in rendered output.
+**A comment is hidden, not private.** It stays in the source file, in the history of a repository and often in the source of a published web page. Anyone who can open any of those can read it.
 
-Excellent for private drafting notes:
+Use comments for harmless drafting reminders:
 
 ```markdown
-<!-- Ask Alex whether we should cluster at the county or state level. -->
+<!-- Check the units in the table caption. -->
 ```
+
+Do not put names of participants, passwords, confidential remarks or unpublished results in a comment. Keep those outside the shared file.
 
 ---
 
@@ -1525,8 +1542,11 @@ Git can show exactly which lines changed.
 
 Typical workflow:
 
+Look at what changed before you record it. `git push` sends your commits to the remote repository, where others may see them.
+
 ```bash
 git status
+git diff README.md
 git add README.md
 git commit -m "Update replication instructions"
 git push
@@ -2072,94 +2092,13 @@ Write normal paragraphs here.
 
 # 72. Final Template: Paper Reading Note
 
-````markdown
-# Paper Title
-
-**Authors:**  
-**Year / journal:**  
-**Link:**  
-**Date read:**
-
-## Contribution
-
-One sentence.
-
-## Research question
-
-## Data
-
-- Unit of observation:
-- Period:
-- Sample:
-- Main outcome:
-
-## Method / framework
-
-## Main results
-
-1. 
-2. 
-
-## Key assumptions
-
-## What I learned
-
-## Questions
-
-- [ ] 
-
-## Connection to my research
-
-## Citation / useful passage
-
-> 
-````
+The reading note template is kept in one place: [31. Paper Reading Note Template](#31-paper-reading-note-template). A short filled example and a blank copy are in [the reading card](../07_Examples/reading-card.md).
 
 ---
 
 # 73. Final Template: Research Project README
 
-````markdown
-# Project Name
-
-One-paragraph project description.
-
-## Repository structure
-
-```text
-project/
-|-- code/
-|-- data/
-|-- figures/
-|-- output/
-`-- README.md
-```
-
-## Data
-
-Describe each source and access restrictions.
-
-## Replication
-
-1. Run `code/01_clean.R`.
-2. Run `code/02_analysis.R`.
-3. Run `code/03_output.R`.
-
-## Main outputs
-
-- `output/table1.tex`
-- `figures/figure1.pdf`
-
-## Software requirements
-
-- R:
-- Stata:
-- Python:
-
-## Notes
-
-Document anything a new collaborator would need to know.
-````
+The README structure is kept in one place: [30. A Good Research Project README Structure](#30-a-good-research-project-readme-structure). Add the versions of R, Stata or Python you used under **Software**. A filled example and a blank copy are in [the README example](../07_Examples/project-readme.md).
 
 ---
 

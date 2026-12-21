@@ -33,6 +33,7 @@ jobs:
       - name: Build (fails on any broken link)
         run: mkdocs build --strict --config-file website/mkdocs.yml
       - run: python website/tests/check_course.py
+      - run: python website/tests/check_site.py
       - uses: actions/upload-pages-artifact@v3
         with:
           path: website/_site
@@ -56,6 +57,10 @@ jobs:
         with:
           name: course-previews
           path: website/previews/
+      - uses: actions/upload-artifact@v4
+        with:
+          name: course-site
+          path: website/_site/
 
   deploy:
     if: github.event_name != 'pull_request'

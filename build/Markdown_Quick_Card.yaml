@@ -1,0 +1,10 @@
+# PDF build settings for Markdown_Quick_Card.md
+papersize: a4
+geometry: margin=15mm
+fontsize: 10pt
+colorlinks: true
+header-includes:
+  - |
+    \usepackage{fvextra}
+    \DefineVerbatimEnvironment{Highlighting}{Verbatim}{breaklines,commandchars=\\\{\}}
+    \pagenumbering{gobble}

@@ -22,6 +22,22 @@ H = "01_Markdown_Handbooks"
 C = "02_Markdown_Cheat_Sheets"
 T = "03_Markdown_Templates"
 S = "00_Start_Here"
+L = "04_Lessons"
+TOPICS = "05_Topics"
+R = "06_Reference"
+E = "07_Examples"
+
+LESSONS = {
+    "Headings": "headings", "Lists_and_Tasks": "lists", "Links_and_Images": "links-and-images",
+    "Code_and_Tables": "code-and-tables", "Finish_a_README": "finish-a-readme",
+    "Data_Dictionary": "data-dictionary", "Research_Folder": "research-folder", "Reading_Notes": "reading-notes",
+}
+TOPIC_SLUGS = [
+    "headings", "paragraphs-and-line-breaks", "emphasis", "lists", "links", "paths-and-images", "code",
+    "tables", "escaping", "math", "academic-extensions", "html-comments", "diagrams", "flavors",
+]
+EXAMPLES = ["project-readme", "reading-card", "interview-record", "research-log", "data-dictionary",
+            "analysis-plan", "ai-instructions"]
 
 # source file (relative to repo root) -> page path inside the site
 PAGES = {
@@ -37,6 +53,31 @@ PAGES = {
     f"{C}/Markdown_Advanced_Cheat_Sheet.md": "cheat-sheets/advanced.md",
     f"{H}/Markdown_Beginner_Handbook.md": "handbooks/beginner-handbook.md",
     f"{H}/Markdown_Setup_and_Editors_Guide.md": "handbooks/setup-and-editors.md",
+    f"{L}/README.md": "learn/index.md",
+    **{f"{L}/Markdown_{name}.md": f"learn/{slug}.md" for name, slug in LESSONS.items()},
+    f"{TOPICS}/README.md": "topics/index.md",
+    **{f"{TOPICS}/{slug}.md": f"topics/{slug}.md" for slug in TOPIC_SLUGS},
+    f"{R}/README.md": "reference/index.md",
+    f"{R}/Markdown_Quick_Card.md": "reference/quick-card.md",
+    f"{R}/renderers.md": "reference/renderers.md",
+    f"{E}/README.md": "examples/index.md",
+    **{f"{E}/{slug}.md": f"examples/{slug}.md" for slug in EXAMPLES},
+}
+
+# repository links that point at a folder page or a page built elsewhere
+ALIASES = {
+    L: "learn/index.md",
+    TOPICS: "topics/index.md",
+    f"{T}/README.md": "templates.md",
+    "website/pages/practice.md": "start-here/practice.md",
+}
+
+# pages written as one long file with several top-level headings; True adds a page title
+SECTIONED = {
+    f"{H}/Markdown_Beginner_Handbook.md": True,
+    f"{H}/Markdown_Setup_and_Editors_Guide.md": False,
+    f"{C}/Markdown_Simple_Cheat_Sheet.md": True,
+    f"{C}/Markdown_Advanced_Cheat_Sheet.md": True,
 }
 
 # files that other pages may mention by name -> (page path, link label)
@@ -52,7 +93,7 @@ NAMED = {
 
 def discover_pdfs():
     found = []
-    for folder in (S, H, C, T):
+    for folder in (S, H, C, T, R):
         d = os.path.join(ROOT, folder)
         for name in sorted(os.listdir(d)):
             if name.endswith(".pdf"):
@@ -162,17 +203,172 @@ def fence_for(text):
 def course_links(body, src, page):
     """Translate repository links without changing literal examples."""
     def target(m):
-        path = os.path.normpath(os.path.join(os.path.dirname(src), m[1]))
-        dest = PAGES.get(path)
-        if path.endswith(".pdf"):
+        path = os.path.normpath(os.path.join(os.path.dirname(src), m[1])).replace(os.sep, "/")
+        dest = PAGES.get(path) or ALIASES.get(path)
+        if path.endswith(".pdf") and os.path.exists(os.path.join(ROOT, path)):
             dest = "downloads/" + os.path.basename(path)
         if not dest:
             return m[0]
-        return "](" + os.path.relpath(dest, os.path.dirname(page) or ".") + re.sub("-+", "-", m[2]) + ")"
+        return "](" + os.path.relpath(dest, os.path.dirname(page) or ".").replace(os.sep, "/") + re.sub("-+", "-", m[2]) + ")"
 
-    if page in ("deep.md", "start-here/save.md", "start-here/organize.md", "start-here/instructions.md"):
-        body = re.sub(r"\]\(([^()#]+?\.(?:md|pdf))(#[^)]*|)\)", target, body)
-    return body
+    def translate(part):
+        # leave inline code alone: it shows syntax, it is not a link
+        pieces = re.split(r"(`+[^`\n]*`+)(?!\])", part)
+        for i in range(0, len(pieces), 2):
+            pieces[i] = re.sub(r"\]\(([^()#\s]+?)(#[^)]*|)\)", target, pieces[i])
+        return "".join(pieces)
+
+    return outside_fences(body, translate)
+
+
+def slugify(text):
+    text = re.sub(r"[`*]", "", text)
+    text = re.sub(r"[^\w\s-]", "", text).strip().lower()
+    return re.sub(r"[-\s]+", "-", text)
+
+
+def demo_headings(text):
+    """Headings between <!-- demo --> markers show a rendered example.
+
+    They keep their old anchor but must not become headings of this page.
+    """
+    def plain(m):
+        lines = []
+        for line in m[1].split("\n"):
+            h = re.match(r"^(#{1,6}) (.+)$", line)
+            if h:
+                lines.append(f'<p class="demo-h demo-h{len(h[1])}" id="{slugify(h[2])}">{html.escape(h[2])}</p>\n')
+            else:
+                lines.append(line)
+        return "\n".join(lines)
+
+    return re.sub(r"<!-- demo -->\n(.*?)<!-- /demo -->", plain, text, flags=re.S)
+
+
+def demote(text, title=None):
+    """One page title; every later heading moves down one level."""
+    seen = [bool(title)]
+
+    def shift(part):
+        def one(m):
+            if not seen[0]:
+                seen[0] = True
+                return m[0]
+            return "#" * min(len(m[1]) + 1, 6) + " "
+        return re.sub(r"(?m)^(#{1,6}) ", one, part)
+
+    body = outside_fences(text, shift)
+    return f"# {title}\n\n{body}" if title else body
+
+
+def handbook_sections():
+    """{number: markdown} for the 74 numbered sections."""
+    sections, current, fence = {}, None, None
+    for line in demo_headings(read(f"{H}/Markdown_Beginner_Handbook.md")).split("\n"):
+        m = re.match(r"^\s*(`{3,}|~{3,})", line)
+        if fence is None:
+            head = re.match(r"^# (\d+)\. ", line)
+            if head:
+                current = int(head[1])
+                sections[current] = []
+            elif line.startswith("# "):
+                current = None
+            if m:
+                fence = m[1]
+        elif m and line.strip() == m[1] and m[1][0] == fence[0] and len(m[1]) >= len(fence):
+            fence = None
+        if current:
+            sections[current].append(line)
+    return {n: re.sub(r"\n+---\s*$", "", "\n".join(lines).rstrip()) for n, lines in sections.items()}
+
+
+def with_handbook(body, page, sections):
+    """Append the handbook sections a topic names. The handbook stays the indexed copy."""
+    m = re.search(r"<!-- handbook: ([\d, ]+) -->\n", body)
+    if not m:
+        return body
+    parts = []
+    for number in map(int, m[1].split(",")):
+        part = course_links(sections[number], f"{H}/Markdown_Beginner_Handbook.md", page)
+        parts.append(outside_fences(part, lambda p: re.sub(r"(?m)^(#{1,5}) ", r"##\1 ", p)[:]))
+    handbook = os.path.relpath("handbooks/beginner-handbook.md", os.path.dirname(page)).replace(os.sep, "/")
+    return (
+        body.replace(m[0], "")
+        + f"\n\n## Learn why\n\nFrom the [complete handbook]({handbook}), sections {m[1].strip()}.\n\n"
+        + '<div class="from-handbook" markdown="1" data-search-exclude data-pagefind-ignore>\n\n'
+        + "\n\n".join(parts)
+        + "\n\n</div>\n"
+    )
+
+
+def download(name):
+    """A link that saves a plain-text copy (hooks.py puts the file in the site)."""
+    return f'<a href="../../downloads/md/{name}" download>Download {name}</a>'
+
+
+def with_example(body):
+    m = re.search(r"<!-- example: ([\w-]+) -->", body)
+    if not m:
+        return body
+    out = []
+    for kind, label in (("filled", "Finished example"), ("blank", "Blank copy")):
+        name = f"{m[1]}-{kind}.md"
+        text = read(f"{E}/files/{name}").rstrip("\n") + "\n"
+        fence = fence_for(text)
+        out.append(f"## {label}\n\n{fence}markdown\n{text}{fence}\n\n{download(name)}\n")
+    body = body.replace(m[0], "\n".join(out))
+    return re.sub(r"(?m)^\[Finished example\].*\[Blank copy\].*\n", "", body)
+
+
+def load_catalog():
+    with open(os.path.join(ROOT, "econ101.catalog.json"), encoding="utf-8") as f:
+        return json.load(f)
+
+
+def finder_table(catalog):
+    """Visible without scripts; course.js adds a filter box."""
+    rows = []
+    for item in catalog["items"]:
+        if item["kind"] not in ("topic", "error"):
+            continue
+        path, _, anchor = item["path"].partition("#")
+        href = "../" + path + ("#" + anchor if anchor else "")
+        words = ", ".join(html.escape(a) for a in item["aliases"])
+        marks = " ".join(f"<code>{html.escape(x)}</code>" for x in item["literals"])
+        rows.append(f'<tr><td><a href="{href}">{html.escape(item["title"])}</a></td><td>{marks}</td><td>{words}</td></tr>')
+    return (
+        '\n## Find a symbol or problem\n\n<div id="finder" markdown="0">\n<table>\n'
+        "<thead><tr><th>Answer</th><th>Symbols</th><th>Also called</th></tr></thead>\n<tbody>\n"
+        + "\n".join(rows) + "\n</tbody>\n</table>\n</div>\n"
+    )
+
+
+def with_contents(body, sections):
+    """A short, complete list of the 74 sections under the handbook title."""
+    links = "".join(
+        f'<li><a href="#{slugify(head)}">{html.escape(head.replace("`", ""))}</a></li>'
+        for head in (text.split("\n", 1)[0][2:] for text in sections.values())
+    )
+    block = (
+        f'\n<details class="contents" data-search-exclude data-pagefind-ignore>\n'
+        f"<summary>All {len(sections)} sections</summary>\n"
+        f'<ul class="section-list">{links}</ul>\n</details>\n'
+    )
+    title, rest = body.split("\n", 1)
+    return title + "\n" + block + rest
+
+
+def search_index(catalog, sections):
+    keys = ("id", "path", "title", "kind", "summary", "aliases", "literals")
+    handbook = [
+        ["handbooks/beginner-handbook/#" + slugify(head), head]
+        for head in (text.split("\n", 1)[0][2:] for text in sections.values())
+    ]
+    return {
+        "items": [{k: i[k] for k in keys} for i in catalog["items"]],
+        "sections": handbook,
+        "paths": catalog["paths"],
+    }
 
 
 def main():
@@ -195,21 +391,40 @@ def main():
         with open(os.path.join(HERE, "pages", name), encoding="utf-8") as f:
             write(dest, f.read().replace("{{SOURCE}}", html.escape(note)).replace("{{RESULT}}", result))
 
+    catalog = load_catalog()
+    sections = handbook_sections()
+    titles = {i["path"]: i["title"] for i in catalog["items"]}
+
     # content pages copied from the repository folders
     for src, page in PAGES.items():
-        title, body = page_title(src), read(src)
+        url = page[:-len("index.md")] if page.endswith("index.md") else page[:-3] + "/"
+        title, body = page_title(src) or titles.get(url), read(src)
+        body = demo_headings(body)
+        if src in SECTIONED:
+            body = demote(body, title if SECTIONED[src] else None)
         body = course_links(body, src, page)
+        if page == "handbooks/beginner-handbook.md":
+            body = with_contents(body, sections)
+        if page == "reference/index.md":
+            body += finder_table(catalog)
+        body = with_handbook(with_example(body), page, sections)
         body = open_details(body)
         body = link_named_files(body, page)
         body = add_after_first_heading(body, pdf_note(src, page))
-        head = f'---\ntitle: "{title}"\n---\n\n' if title else ""
+        head = f"---\ntitle: {json.dumps(title)}\n---\n\n" if title else ""
         root = "../" if "/" in page else ""
-        footer = f"[Getting Started]({root}start-here/practice.md) · [Go Deeper]({root}deep.md) · [Resources]({root}resources.md)"
+        footer = " · ".join(
+            f"[{label}]({root}{dest})" for label, dest in (
+                ("Learn", "learn/index.md"), ("Topics", "topics/index.md"),
+                ("Reference", "reference/index.md"), ("Examples", "examples/index.md"))
+        )
         if page == "deep.md":
             footer = "[Return to the editor](start-here/practice.md) · [Resources](resources.md)"
         section = "Getting Started" if page in {
             "start-here/organize.md", "start-here/instructions.md", "start-here/save.md"
-        } else "Go Deeper" if page.startswith("handbooks/") or page == "deep.md" else "Resources"
+        } else "Go Deeper" if page.startswith("handbooks/") or page == "deep.md" else (
+            {"learn": "Learn", "topics": "Topics", "reference": "Reference", "examples": "Examples"}
+            .get(page.split("/")[0], "Resources"))
         context = f'<p class="eyebrow">Markdown for Research Notes · {section}</p>\n\n'
         if page == "start-here/first-note.md":
             context += '<span id="my-first-markdown-note"></span>\n\n'
@@ -239,7 +454,8 @@ A hash introduces a heading, double stars make **bold text**, a dash starts a li
         pdf = os.path.basename(src)[:-3] + ".pdf"
         fence = fence_for(text)
         parts.append(f"## {label}\n")
-        parts.append(f"{blurb} [Download the `.md` file](https://raw.githubusercontent.com/ningzhanglab/Markdown-for-Beginners/main/{src}) · [PDF](downloads/{pdf})\n")
+        name = os.path.basename(src)
+        parts.append(f'{blurb} <a href="../downloads/md/{name}" download>Download the .md file</a> · [PDF](downloads/{pdf})\n')
         parts.append(f"{fence}markdown\n{text}{fence}\n")
     parts.append("[More research templates](deep.md#find-a-research-task) · [Resources](resources.md)\n")
     write("templates.md", "\n".join(parts))
@@ -264,6 +480,8 @@ A hash introduces a heading, double stars make **bold text**, a dash starts a li
          "## Before sharing\n- [ ] Check the chart year and source.\n"},
     ])
     write("assets/starters.json", json.dumps(starters, ensure_ascii=False, indent=1))
+
+    write("assets/search.json", json.dumps(search_index(catalog, sections), ensure_ascii=False))
 
     # static assets
     shutil.copytree(os.path.join(HERE, "assets"), os.path.join(OUT, "assets"), dirs_exist_ok=True)
