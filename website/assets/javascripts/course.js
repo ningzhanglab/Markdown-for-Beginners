@@ -192,6 +192,8 @@
     const standalone = !document.querySelector("script[data-textbook]");
     sequence(root, data);
     margins(root);
+    // Previous and next sit under the text column, as in the lesson template.
+    root.append(node("style", "#next{max-width:var(--measure,660px)}.focus #next{margin-left:auto;margin-right:auto}"));
     if (standalone) {
       const nav = root.querySelector(".topnav");
       if (nav) {
