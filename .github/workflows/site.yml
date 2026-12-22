@@ -24,6 +24,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
@@ -47,6 +49,10 @@ jobs:
             args+=(--latest)
           fi
           python3 econ101.py "${args[@]}"
+      - name: Verify mobile and desktop exercises under a project URL
+        run: |
+          python3 -m pip install playwright
+          python3 check_reader.py
       - uses: actions/upload-pages-artifact@v3
         with:
           path: econ101-site/
@@ -58,6 +64,8 @@ jobs:
       contents: read
     steps:
       - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
