@@ -27,6 +27,15 @@ Do people live longer in richer countries?
 
 [Practice with answers](00_Start_Here/Markdown_Practice_Exercises.md) · [Printable handbook](01_Markdown_Handbooks/Markdown_Beginner_Handbook.pdf) · [Find a template](03_Markdown_Templates/README.md)
 
+## Four ways in
+
+| You want to | Go to |
+|---|---|
+| Learn in order | [Lessons](04_Lessons/) |
+| Understand one idea | [Topics](05_Topics/) |
+| Look something up | [Reference](06_Reference/README.md) |
+| Start from a finished file | [Examples](07_Examples/README.md) |
+
 ## Contents
 
 | Section | Contents | When to use it |
@@ -49,6 +58,7 @@ Do people live longer in richer countries?
 
 ### Quick references
 
+- [Quick card, two pages](06_Reference/Markdown_Quick_Card.md) · [PDF](06_Reference/Markdown_Quick_Card.pdf)
 - [Simple Cheat Sheet](02_Markdown_Cheat_Sheets/Markdown_Simple_Cheat_Sheet.md) · [PDF](02_Markdown_Cheat_Sheets/Markdown_Simple_Cheat_Sheet.pdf)
 - [Advanced Cheat Sheet](02_Markdown_Cheat_Sheets/Markdown_Advanced_Cheat_Sheet.md) · [PDF](02_Markdown_Cheat_Sheets/Markdown_Advanced_Cheat_Sheet.pdf)
 - [Setup and Editors Guide](01_Markdown_Handbooks/Markdown_Setup_and_Editors_Guide.md) · [PDF](01_Markdown_Handbooks/Markdown_Setup_and_Editors_Guide.pdf)

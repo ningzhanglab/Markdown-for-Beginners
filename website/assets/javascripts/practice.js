@@ -126,6 +126,13 @@
     status.textContent = "Live preview unavailable. Compare the example and save your text before reloading.";
   });
 
+  document.getElementById("reset").addEventListener("click", function () {
+    if (dirty() && !window.confirm("Discard your edits and restore the example?")) return;
+    source.value = baseline;
+    update();
+    status.textContent = "Example restored.";
+  });
+
   function filename() {
     return {"brief": "instructions.md", "readme": "README.md"}[starter.selectedOptions[0]?.dataset.kind] || "notes.md";
   }

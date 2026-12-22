@@ -1,6 +1,6 @@
 // Econ101 reading shell. Course builds embed a local copy, including the outline.
 (() => {
-  const catalog = {"markdown": [["index.html", "Markdown for Research Notes"], ["cheat-sheets/advanced/index.html", "Markdown - Advanced Cheat Sheet"], ["cheat-sheets/simple/index.html", "Markdown - Simple Cheat Sheet"], ["deep/index.html", "Six modules"], ["handbooks/beginner-handbook/index.html", "Markdown Beginner Handbook"], ["handbooks/setup-and-editors/index.html", "Setup and editors"], ["resources/index.html", "Find a resource"], ["start-here/exercises/index.html", "Exercises"], ["start-here/first-note/index.html", "Original note"], ["start-here/glossary/index.html", "Glossary"], ["start-here/instructions/index.html", "Read research instructions"], ["start-here/organize/index.html", "Organize your notes"], ["start-here/practice/index.html", "Edit a reading note"], ["start-here/save/index.html", "Save and reopen"], ["start-here/troubleshooting/index.html", "Troubleshooting"], ["templates/index.html", "Templates"]]},
+  const catalog = {"markdown": [["index.html", "Markdown for Research Notes"], ["cheat-sheets/advanced/index.html", "Markdown - Advanced Cheat Sheet"], ["cheat-sheets/simple/index.html", "Markdown - Simple Cheat Sheet"], ["deep/index.html", "Six modules"], ["examples/ai-instructions/index.html", "AI project instructions"], ["examples/analysis-plan/index.html", "Analysis plan"], ["examples/data-dictionary/index.html", "Data dictionary example"], ["examples/index.html", "Examples"], ["examples/interview-record/index.html", "Interview record"], ["examples/reading-card/index.html", "Reading card"], ["examples/readme/index.html", "Project README example"], ["examples/research-log/index.html", "Research log example"], ["handbooks/beginner-handbook/index.html", "Markdown Beginner Handbook"], ["handbooks/setup-and-editors/index.html", "Setup and editors"], ["learn/code-and-tables/index.html", "Show a command and a small table"], ["learn/data-dictionary/index.html", "Data dictionary"], ["learn/finish-a-readme/index.html", "Write a README on your own"], ["learn/headings/index.html", "Why is my title showing a #?"], ["learn/index.html", "Learn"], ["learn/links-and-images/index.html", "Point to a file or a figure"], ["learn/lists/index.html", "Turn a paragraph into a checklist"], ["learn/reading-notes/index.html", "Reading notes and research log"], ["learn/research-folder/index.html", "Notes across several files"], ["reference/index.html", "Reference"], ["reference/quick-card/index.html", "Markdown quick card"], ["reference/renderers/index.html", "Renderer comparison"], ["resources/index.html", "All resources"], ["start-here/exercises/index.html", "Practice exercises"], ["start-here/first-note/index.html", "Your first note"], ["start-here/glossary/index.html", "Glossary"], ["start-here/instructions/index.html", "Check an AI edit"], ["start-here/organize/index.html", "Organize your notes"], ["start-here/practice/index.html", "Edit a reading note"], ["start-here/save/index.html", "Save and reopen your note"], ["start-here/troubleshooting/index.html", "Common errors"], ["templates/index.html", "Templates"], ["topics/academic-extensions/index.html", "Footnotes, front matter, citations"], ["topics/code/index.html", "Inline code and code blocks"], ["topics/diagrams/index.html", "Diagrams with Mermaid"], ["topics/emphasis/index.html", "Bold, italic and strikethrough"], ["topics/escaping/index.html", "Symbols, quotes and dividers"], ["topics/flavors/index.html", "Renderers and flavors"], ["topics/headings/index.html", "Headings"], ["topics/html-comments/index.html", "HTML, comments and collapsible sections"], ["topics/index.html", "Topics"], ["topics/links/index.html", "Links"], ["topics/lists/index.html", "Lists and task boxes"], ["topics/math/index.html", "Math"], ["topics/paragraphs-and-line-breaks/index.html", "Paragraphs and line breaks"], ["topics/paths-and-images/index.html", "Images and relative paths"], ["topics/tables/index.html", "Tables"]]},
     edition = "markdown";
   const source = document.currentScript?.src;
   function mount() {
@@ -339,7 +339,7 @@
               '"><small>' +
               (i ? "Continue →" : "Previous ←") +
               "</small><b>" +
-              esc(entry[1]) +
+              esc(key === "github" && entry[0] === "course.html" ? "Practice simulator" : entry[1]) +
               "</b></a>"
             : "",
         )
@@ -431,8 +431,8 @@
       "</h1>" +
       (intro ? '<p class="lede">' + esc(intro) + "</p>" : "") +
       '<div class="facts"><span><b>' +
-      minutes +
-      "</b> min read</span><span>" +
+      (sim ? "15–20</b> min practice" : minutes + "</b> min read") +
+      "</span><span>" +
       esc(
         home
           ? "Getting started"

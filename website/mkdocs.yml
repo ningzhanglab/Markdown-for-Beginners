@@ -18,7 +18,6 @@ theme:
     - navigation.tabs
     - navigation.sections
     - navigation.top
-    - navigation.footer
     - search.highlight
     - content.code.copy
     - toc.follow
@@ -39,25 +38,64 @@ theme:
         name: Switch to light mode
 
 nav:
-  - Home: index.md
-  - Getting Started:
+  - Overview: index.md
+  - Learn:
+      - Choose a path: learn/index.md
       - Edit a reading note: start-here/practice.md
+      - Your first note: start-here/first-note.md
+      - Headings: learn/headings.md
       - Organize your notes: start-here/organize.md
-      - Read research instructions: start-here/instructions.md
+      - Lists and tasks: learn/lists.md
+      - Links and images: learn/links-and-images.md
+      - Code and tables: learn/code-and-tables.md
+      - Check an AI edit: start-here/instructions.md
       - Save and reopen: start-here/save.md
-  - Go Deeper:
-      - Six modules: deep.md
-      - Complete handbook: handbooks/beginner-handbook.md
-      - Setup and editors: handbooks/setup-and-editors.md
-  - Resources:
-      - Find a resource: resources.md
-      - Simple cheat sheet: cheat-sheets/simple.md
-      - Advanced cheat sheet: cheat-sheets/advanced.md
-      - Templates: templates.md
-      - Original note: start-here/first-note.md
+      - Write a README: learn/finish-a-readme.md
+      - Data dictionary: learn/data-dictionary.md
+      - Notes across files: learn/research-folder.md
+      - Reading notes and log: learn/reading-notes.md
       - Exercises: start-here/exercises.md
-      - Troubleshooting: start-here/troubleshooting.md
+      - Six modules: deep.md
+  - Topics:
+      - All topics: topics/index.md
+      - Headings: topics/headings.md
+      - Paragraphs: topics/paragraphs-and-line-breaks.md
+      - Emphasis: topics/emphasis.md
+      - Lists: topics/lists.md
+      - Links: topics/links.md
+      - Images and paths: topics/paths-and-images.md
+      - Code: topics/code.md
+      - Tables: topics/tables.md
+      - Symbols and quotes: topics/escaping.md
+      - Math: topics/math.md
+      - Academic extensions: topics/academic-extensions.md
+      - HTML and comments: topics/html-comments.md
+      - Diagrams: topics/diagrams.md
+      - Renderers: topics/flavors.md
+  - Reference:
+      - Find an answer: reference/index.md
+      - Quick card: reference/quick-card.md
+      - Common errors: start-here/troubleshooting.md
+      - Complete handbook: handbooks/beginner-handbook.md
+      - Syntax by example: cheat-sheets/simple.md
+      - Advanced cheat sheet: cheat-sheets/advanced.md
+      - Setup and editors: handbooks/setup-and-editors.md
+      - Renderer comparison: reference/renderers.md
       - Glossary: start-here/glossary.md
+      - All resources: resources.md
+  - Examples:
+      - Finished examples: examples/index.md
+      - Project README: examples/project-readme.md
+      - Reading card: examples/reading-card.md
+      - Interview record: examples/interview-record.md
+      - Research log: examples/research-log.md
+      - Data dictionary: examples/data-dictionary.md
+      - Analysis plan: examples/analysis-plan.md
+      - AI instructions: examples/ai-instructions.md
+      - Six templates: templates.md
+
+hooks:
+  - hooks.py
 
 markdown_extensions:
   - tables
@@ -67,13 +105,17 @@ markdown_extensions:
   - md_in_html
   - toc:
       permalink: true
-      toc_depth: 1
+      toc_depth: 3
   - mdx_truly_sane_lists:
       nested_indent: 2
       truly_sane: true
   - pymdownx.arithmatex:
       generic: true
-  - pymdownx.superfences
+  - pymdownx.superfences:
+      custom_fences:
+        - name: mermaid
+          class: mermaid
+          format: !!python/name:pymdownx.superfences.fence_code_format
   - pymdownx.highlight:
       anchor_linenums: false
   - pymdownx.inlinehilite
@@ -87,6 +129,8 @@ extra_javascript:
   - https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js
   - https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js
   - assets/javascripts/math.js
+  - assets/javascripts/course.js
+  - assets/javascripts/widgets.js
 extra_css:
   - https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css
   - assets/stylesheets/extra.css

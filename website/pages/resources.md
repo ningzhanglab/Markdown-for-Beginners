@@ -6,6 +6,8 @@
 
 ## I need a quick answer
 
+- [Find a symbol or problem](reference/index.md) · short answers by symbol, task or message.
+- [Quick card](reference/quick-card.md) · two printed pages.
 - [Simple cheat sheet](cheat-sheets/simple.md) · headings, lists, links and examples.
 - [Advanced cheat sheet](cheat-sheets/advanced.md) · paths, citations, math and research workflows.
 - [Why does my note look wrong?](start-here/troubleshooting.md) · including missing files and clipboard problems.

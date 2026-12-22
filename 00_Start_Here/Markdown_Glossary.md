@@ -35,6 +35,13 @@ Plain-language meanings for words you will meet while learning Markdown. You do 
 - **VS Code** — a free code editor with a built-in Markdown preview.
 - **Wiki link** — a link written as `[[note name]]`. Obsidian and some other tools support it; GitHub does not.
 
+## Words about your computer
+
+- **Download** — a copy saved from a website to your computer, often in a folder named Downloads.
+- **Path** — the written route to a file, such as `notes/log.md`.
+- **Render** — to turn Markdown source into the formatted view.
+- **Environment** — the particular app and settings that open or run a file.
+
 ## Keeping a note
 
 - **File** — a named item you can reopen, such as `notes.md`.

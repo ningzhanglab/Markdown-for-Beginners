@@ -4,6 +4,10 @@
 
 Start with a [reading note](../00_Start_Here/Markdown_First_Note.md). Follow the six modules or choose a task. Section numbers always refer to the original handbook.
 
+## Other ways in
+
+[Learn step by step](../04_Lessons/) · [Short answers by topic](../05_Topics/) · [Reference](../06_Reference/README.md) · [Examples](../07_Examples/README.md)
+
 ## Find a research task
 
 - Read a paper · [31. Paper Reading Note Template](Markdown_Beginner_Handbook.md#31-paper-reading-note-template)

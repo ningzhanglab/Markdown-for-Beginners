@@ -8,9 +8,6 @@ hide: [toc, navigation]
 
 # Edit a reading note
 
-<div class="actions" id="examples" hidden><label for="starter">Try another example</label><select id="starter"></select></div>
-<p id="example-guide" role="status"></p>
-
 **Reading note exercise.** You have a seminar tomorrow. Change **Reading note** to **Seminar note** on the first line. Keep the `#` and the space. Only the title should change.
 
 <div class="spread" id="practice">
@@ -24,10 +21,16 @@ hide: [toc, navigation]
 <div class="actions" id="tools" hidden>
 <button type="button" class="primary" id="copy">Copy my Markdown</button>
 <button type="button" id="save">Save a .md file</button>
+<button type="button" id="reset">Reset example</button>
 </div>
 <p id="message" role="status">Select the source to copy it manually. The example above is readable without scripts.</p>
 
+<div class="actions" id="examples" hidden><label for="starter">Try another example</label><select id="starter"></select></div>
+<p id="example-guide" role="status"></p>
+
 Copying only puts text on your clipboard. For the reading note, save it as `notes.md` in a new folder before leaving. **This page does not save drafts.** Use the teaching example here and keep confidential notes on your computer.
+
+The preview handles headings, lists, task boxes, links, code, tables, strikethrough and math. It does not show images, footnotes, front matter, HTML or diagrams.
 
 [How to save on Mac or Windows (opens a new tab)](save.md){ target="_blank" rel="noopener" } · [Open the original note](first-note.md)
 

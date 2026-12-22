@@ -4,16 +4,16 @@
   --md-code-font: "JetBrains Mono", monospace;
 }
 body[data-md-color-scheme] {
-  --paper:#fafaf7; --sheet:#fff; --ink:#192c2a; --soft:#465c58;
-  --action:#21645a; --on-action:white; --line:#d5dedb; --ring:#1756a9;
+  --paper:#fbfbfa; --sheet:#fff; --ink:#14171a; --soft:#505d69;
+  --action:#1f5c99; --on-action:white; --line:#e3e5e8; --ring:#1f5c99; --select:#eaf2fc;
   --md-default-bg-color:var(--paper); --md-default-fg-color:var(--ink);
   --md-default-fg-color--light:var(--soft); --md-typeset-color:var(--ink);
   --md-typeset-a-color:var(--action); --md-accent-fg-color:var(--action);
   --md-primary-fg-color:var(--action); --md-primary-bg-color:var(--on-action);
 }
 body[data-md-color-scheme=slate] {
-  --paper:#12201f; --sheet:#1b2b29; --ink:#f1f6f4; --soft:#bdd0ca;
-  --action:#8adbc6; --on-action:#12201f; --line:#405451; --ring:#f4c96b;
+  --paper:#121820; --sheet:#1b232d; --ink:#f1f4f6; --soft:#bcc7d2;
+  --action:#8dc0f2; --on-action:#121820; --line:#3d4957; --ring:#f4c96b; --select:#22364d;
 }
 .md-grid { max-width:1248px }
 .md-content .md-typeset { font-size:.9rem; line-height:1.65; overflow-wrap:anywhere }
@@ -70,3 +70,64 @@ body[data-md-color-scheme=slate] {
 .md-content .md-typeset .course-home pre { min-width:0 }
 .md-typeset .sheet li:has(input[type="checkbox"]) { list-style:none }
 .md-content .md-typeset :is(.actions, .sheet) button:focus-visible { outline:3px solid var(--ring); outline-offset:3px }
+
+/* Rendered examples inside the handbook: they look like headings but are not. */
+.md-typeset .demo-h { font-weight:650; line-height:1.3; margin:.6em 0 }
+.md-typeset .demo-h1 { font-size:1.6rem }
+.md-typeset .demo-h2 { font-size:1.3rem }
+.md-typeset .demo-h3 { font-size:1.1rem }
+/* Numbered handbook sections keep their own numbers. */
+.md-typeset h2.ec-numbered[id]::before,
+.md-typeset .from-handbook h3::before { content:none !important }
+
+#finder input { display:block; width:100%; max-width:28rem; min-height:44px; margin:8px 0; padding:8px 12px;
+  border:1px solid var(--soft); border-radius:8px; background:var(--sheet); color:var(--ink); font:inherit }
+#finder table { display:table; width:100%; border-collapse:collapse }
+#finder th, #finder td { border-bottom:1px solid var(--line); padding:8px; text-align:left; vertical-align:top }
+#finder code { white-space:nowrap }
+@media(max-width:599px) {
+  #finder thead { display:none }
+  #finder tr:not([hidden]), #finder td { display:block }
+  #finder td { border:0; padding:2px 0 }
+  #finder tr:not([hidden]) { border-bottom:1px solid var(--line); padding:8px 0 }
+}
+.section-list { columns:2 16rem }
+@media print {
+  #finder input, #finder [role=status], #finder label, #tools, #examples { display:none !important }
+  #finder tr { display:table-row !important }
+}
+
+/* Dark theme in the course blue, over the generated shell's page rules. */
+@media screen {
+  html body.reading-edition[data-md-color-scheme=slate] {
+    background:#121820 !important; --paper:#121820; --sheet:#1b232d; --panel:#1b232d;
+    --soft:#bcc7d2; --action:#8dc0f2; --line:#3d4957;
+    --md-default-bg-color:#121820; --md-typeset-a-color:#8dc0f2; --md-code-bg-color:#1b232d;
+  }
+  html body.reading-edition[data-md-color-scheme=slate] econ-reader .original-pages main a:not([class]),
+  html body.reading-edition[data-md-color-scheme=slate] .md-typeset a:not(.primary,.headerlink) { color:#8dc0f2 }
+}
+
+/* Fold-outs are plain disclosure boxes, without the theme's note icon. */
+.md-typeset details { border:1px solid var(--line); border-radius:8px; box-shadow:none; background:none; padding:0 12px }
+.md-typeset details:focus-within { box-shadow:none }
+.md-typeset summary { background:none; border:0; min-height:44px; padding:10px 28px 10px 0; font-weight:600 }
+.md-typeset summary::before { display:none }
+.md-typeset details > summary::after { top:10px; right:0 }
+.md-typeset details, .md-typeset summary { color:var(--ink) }
+body[data-md-color-scheme] .md-typeset { --md-code-hl-comment-color:var(--soft); --md-code-hl-generic-color:var(--soft) }
+
+/* "Try it" boxes and one-line recaps. */
+.md-typeset .try { margin:1em 0 1.5em }
+.try-grid { display:grid; grid-template-columns:repeat(auto-fit, minmax(min(100%, 13rem), 1fr)); gap:12px }
+.try-grid > div { min-width:0; border:1px solid var(--line); border-radius:10px; padding:10px 12px; background:var(--sheet) }
+.try-grid label, .try-label { display:block; font-weight:600; font-size:.7rem; color:var(--soft); margin-bottom:6px }
+.try textarea { width:100%; border:1px solid var(--soft); border-radius:6px; padding:8px; background:var(--sheet); color:var(--ink);
+  font:.75rem/1.6 var(--md-code-font-family, monospace); resize:vertical }
+.try-preview { overflow-x:auto }
+.try-preview > :first-child { margin-top:0 }
+.md-typeset .try-status { min-height:1.5em; margin:.4em 0; font-weight:600; color:var(--action) }
+.try.fixed .try-grid > div:last-child { border-color:var(--action) }
+.try button { min-height:44px; padding:0 14px; border:1px solid var(--line); border-radius:8px; background:none; color:var(--action); cursor:pointer }
+.md-typeset .recap { border-left:2px solid var(--action); padding:4px 0 4px 16px }
+@media print { .try button, .try-status { display:none !important } }
