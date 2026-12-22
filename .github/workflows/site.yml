@@ -9,6 +9,8 @@ on:
     branches: [main]
   pull_request:
   workflow_dispatch:
+  schedule:
+    - cron: '37 7 * * *'
 
 permissions:
   contents: read
@@ -34,9 +36,20 @@ jobs:
         run: mkdocs build --strict --config-file website/mkdocs.yml
       - run: python website/tests/check_course.py
       - run: python website/tests/check_site.py
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Render and validate the standalone Econ101 edition
+        shell: bash
+        run: |
+          args=()
+          if [[ "$GITHUB_REF" == refs/heads/main && "$GITHUB_EVENT_NAME" != pull_request ]]; then
+            args+=(--latest)
+          fi
+          python3 econ101.py "${args[@]}"
       - uses: actions/upload-pages-artifact@v3
         with:
-          path: website/_site
+          path: econ101-site/
 
   preview:
     if: github.event_name == 'pull_request'
