@@ -21,9 +21,9 @@ with sync_playwright() as pw:
     page = browser.new_page()
     page.goto(root)
     page.locator("article a.primary").click()
-    expect(page).to_have_url(root + "learn/")
+    expect(page).to_have_url(root + "learn/start/")
     page.goto(root)
-    page.locator("article").get_by_role("link", name="Quick start", exact=True).click()
+    page.locator("article").get_by_role("link", name="Practice editor", exact=True).click()
     expect(page).to_have_url(editor)
     for width in [1440, 390, 320, 720]:
         page.set_viewport_size({"width": width, "height": 900})
@@ -138,7 +138,8 @@ with sync_playwright() as pw:
     page = browser.new_page(viewport={"width": 1280, "height": 850})
     page.goto(editor)
     assert page.locator("#source").bounding_box()["y"] < 600
-    for path in ["start-here/organize/", "start-here/instructions/", "start-here/save/"]:
+    page.goto(root + "learn/start/")
+    for path in ["learn/read-the-marks/", "learn/fix-the-page/"]:
         page.locator("econ-reader #next a").last.click()
         expect(page).to_have_url(root + path)
 

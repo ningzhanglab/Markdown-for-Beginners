@@ -1,5 +1,7 @@
 # Before you start
 
+*Older version.* For current answers, see [How do I write…?](../06_Reference/README.md)
+
 This sheet is **not the place to begin**.
 
 Start with `Markdown_Simple_Cheat_Sheet.pdf`. Come back here when you need more control over links, paths, tables, code, math, GitHub, or research documentation.

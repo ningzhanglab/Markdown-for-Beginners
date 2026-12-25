@@ -1,72 +1,177 @@
-# Turn a paragraph into a checklist
+# How do I write a list or a set of steps?
 
-<!-- margin: term | Task box | `- [ ]` is open and `- [x]` is done. It is an extension, but the brackets still read well without it. -->
-<!-- margin: tip | Numbers | Most viewers count for you. Start the list at the right number and check the preview. -->
+**Short answer:** Use `- ` when the order does not matter, `1. ` when it does, and `- [ ] ` when you want to tick things off. Leave an empty line before and after the list.
 
-*Beginner · Lists, tasks and emphasis*
+*The examples are made up.*
 
-Your co-author sends one long line: "Before Friday check the sample, redraw the 2007 chart and ask who owns the codebook." You want to see at a glance what is done.
+## Copy this pattern
 
-## What you type
+Replace the words in capitals. Keep only the kind you need.
 
 ```markdown
-# Before Friday
+- THING
+- ANOTHER THING
 
-- [ ] Check the sample
-- [ ] Redraw the **2007** chart
-- [x] Ask who owns the codebook
+1. FIRST STEP
+   - DETAIL OF THIS STEP
+2. SECOND STEP
 
-## Order of work
+- [ ] OPEN TASK
+- [x] FINISHED TASK
+```
 
-1. Open the data.
+## The three kinds together
+
+```markdown
+Bring to the interview:
+
+- consent form
+- recorder
+
+Prepare the data:
+
+1. Copy the raw file.
+   - Never change the original.
+2. Remove duplicates.
+3. Count the rows.
+
+Still to do:
+
+- [ ] Ask about the missing wages
+- [x] Get the survey questions
+```
+
+<!-- see -->
+
+Bring to the interview:
+
+- consent form
+- recorder
+
+Prepare the data:
+
+1. Copy the raw file.
+   - Never change the original.
+2. Remove duplicates.
+3. Count the rows.
+
+Still to do:
+
+- [ ] Ask about the missing wages
+- [x] Get the survey questions
+
+<!-- /see -->
+
+## Which one do I need?
+
+| Your list | Use | Ask yourself |
+| --- | --- | --- |
+| Things to bring, points to remember | `- ` | Could I mix up the order? Then use this |
+| Instructions, stages of an analysis | `1. ` | Must step 2 come after step 1? |
+| Open tasks | `- [ ] ` | Will I tick it off? |
+
+A step is easier to follow when it begins with an action: *Copy*, *Remove*, *Count*. Put one action in each step.
+
+## Put something under a step
+
+Start it under the **first letter** of the step.
+
+- Under `1. ` that is **three** spaces.
+- Under `- ` it is **two** spaces.
+- Under `10. ` it is **four** spaces, because the number is longer.
+
+Without these spaces, the text no longer belongs to the step.
+
+```markdown
+1. Remove duplicates.
+
+   Two rows are duplicates when `id` and
+   `year` are both the same.
+
 2. Count the rows.
-3. Draw the chart.
 ```
 
-**What you see:** three tasks, the last one ticked, then three numbered steps. Use bullets when order does not matter and numbers when it does.
+<!-- see -->
 
-## Change one thing
+1. Remove duplicates.
 
-Remove the space after one dash: `-[ ] Check the sample`. That line stops being a list item. Each item needs a dash or number, then a space.
+   Two rows are duplicates when `id` and
+   `year` are both the same.
 
-**Fix it here.** One task shows as ordinary text. Repair its line.
+2. Count the rows.
 
-<!-- try: li:nth-of-type(3) input | All three lines are tasks. -->
-```markdown
-- [ ] Check the sample
--[ ] Redraw the 2007 chart
-- [x] Ask who owns the codebook
-```
+<!-- /see -->
 
-## Put one item inside another
+## Do I have to number them myself?
 
-Indent the sub-item with spaces:
+Only the first number matters. After that, the program counts for you. So you can add a step in the middle without changing the rest. But check any sentence that says “see step 3”. That number does not change by itself.
+
+Here both steps say 1:
 
 ```markdown
-- Check the sample
-  - Count the countries
-  - Note the missing ones
+1. Copy the file.
+1. Count the rows.
 ```
 
-Some viewers need four spaces instead of two. Check the preview before you rely on the nesting.
+<!-- see -->
 
-## Try another note
+1. Copy the file.
+1. Count the rows.
 
-Write three tasks for preparing an interview, with one already done, and bold the single word a reader must not miss.
+<!-- /see -->
 
-<details>
-<summary>One possible answer</summary>
+## Common problems
+
+**The page looks fine, but it is wrong**
+
+| What happened | Do this |
+| --- | --- |
+| The paragraph after the list is part of the last item | Leave an empty line, and start the paragraph at the left edge |
+| The smaller points are no longer part of their step | Use three spaces under `1. `, not two |
+| “See step 3” points to the wrong step | Check it whenever you add or remove a step |
+
+**You can see that it is wrong**
+
+| What you see | Do this |
+| --- | --- |
+| The items run together in one paragraph | Leave an empty line before the list |
+| `-Copy` with its dash | Add a space: `- Copy` |
+| `[ ]` instead of a box | This program does not draw boxes. The list still works. To mark a task as done, change `[ ]` to `[x]` |
+
+## Try it yourself
+
+**1.** *Never change the original* belongs to step 1. The last sentence is not part of the list. Repair both.
+
+<!-- try: ol:has(> li:nth-child(2)):has(> li:first-child ul) + p | One list with two steps, and a separate sentence after it. -->
+```markdown
+1. Copy the raw file.
+  - Never change the original.
+2. Count the rows.
+A classmate will check the numbers.
+```
+
+<details><summary>Answer</summary>
 
 ```markdown
-- [x] Book the room
-- [ ] Print the consent form
-- [ ] Charge the **recorder**
-```
+1. Copy the raw file.
+   - Never change the original.
+2. Count the rows.
 
-Check that each box has a space inside it (`[ ]`) or an `x` (`[x]`).
+A classmate will check the numbers.
+```
 
 </details>
 
-**In one line.** A dash or number, then a space; indent to put one item inside another.
+**2.** Which kind of list would you use: (a) the variables you want to keep, (b) how to run your analysis, (c) corrections a supervisor asked for?
 
-**Next:** [Links and images](Markdown_Links_and_Images.md) · [Quick answer: lists](../05_Topics/lists.md)
+<details><summary>Answer</summary>
+
+(a) bullets, because the order does not matter. (b) numbers. (c) tasks, so that you can see what is still open.
+
+</details>
+
+**3.** Write down how you prepared a file last week. Could someone else repeat it from your steps alone?
+
+**Related:** [Why does my page look wrong?](Markdown_Fix_the_Page.md) · [README](Markdown_Finish_a_README.md)
+
+Next · [How do I link to a file or show a picture?](Markdown_Links_and_Images.md)

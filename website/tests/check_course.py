@@ -24,4 +24,10 @@ assert set(map(int, re.findall(r"beginner-handbook.md#(\d+)-", deep))) == set(ra
 for page in docs.rglob("*.md"):
     assert "{{SOURCE}}" not in page.read_text()
 assert [x["id"] for x in examples[7:]] == ["brief", "readme"]
+import sys
+sys.path.insert(0, "website")
+import pairs
+for page in [Path("06_Reference/Markdown_Quick_Card.md"), *Path("04_Lessons").glob("*.md")]:
+    if "<!-- see -->" in page.read_text():
+        pairs.check(page.read_text())
 print("Course sources, 74 sections, nine starters and printable downloads agree.")

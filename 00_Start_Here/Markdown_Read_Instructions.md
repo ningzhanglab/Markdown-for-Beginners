@@ -1,6 +1,6 @@
 # Read research instructions
 
-*Getting Started · 3 of 4*
+*Older lesson.* The current page is [Did AI change what I wrote?](../04_Lessons/Markdown_AI_Changes.md)
 
 A collaborator asks you to tidy a README, the file that explains a project. First find the instructions you need to preserve.
 

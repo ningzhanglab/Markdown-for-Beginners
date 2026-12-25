@@ -1,6 +1,6 @@
 # Organize your notes
 
-*Getting Started · 2 of 4*
+*Older lesson.* The current page is [How do I write a list or a set of steps?](../04_Lessons/Markdown_Lists_and_Tasks.md)
 
 Your seminar starts in ten minutes. You wrote “Check the sample, find the chart and ask about missing countries.” Which part do you need during the discussion?
 

@@ -19,7 +19,6 @@ SOURCES=(
   01_Markdown_Handbooks/Markdown_Beginner_Handbook.md
   01_Markdown_Handbooks/Markdown_Setup_and_Editors_Guide.md
   02_Markdown_Cheat_Sheets/Markdown_Simple_Cheat_Sheet.md
-  06_Reference/Markdown_Quick_Card.md
   02_Markdown_Cheat_Sheets/Markdown_Advanced_Cheat_Sheet.md
   03_Markdown_Templates/Markdown_Template_01_Minimal_Note.md
   03_Markdown_Templates/Markdown_Template_02_Research_Notes.md

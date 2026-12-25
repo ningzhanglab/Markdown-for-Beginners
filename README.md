@@ -17,33 +17,28 @@ Do people live longer in richer countries?
 - [ ] Check the source and the unit of observation
 ```
 
-## Start in five minutes
+## Learn it in three short pages
 
-**Getting Started** · [Read the note](00_Start_Here/Markdown_First_Note.md) → [Organize your ideas](00_Start_Here/Markdown_Organize_Notes.md) → [Check AI edits](00_Start_Here/Markdown_Read_Instructions.md) → [Save and reopen notes.md](00_Start_Here/Markdown_Save_Your_Note.md).
+1. [Do I need to install Markdown?](04_Lessons/Markdown_Install_and_First_Note.md) Write your first note.
+2. [What do these marks mean?](04_Lessons/Markdown_Read_the_Marks.md) Read any Markdown file.
+3. [Why does my page look wrong?](04_Lessons/Markdown_Fix_the_Page.md) Find and repair problems.
 
-**Go Deeper** · [Choose a research task or follow the six modules](01_Markdown_Handbooks/README.md). The [complete handbook](01_Markdown_Handbooks/Markdown_Beginner_Handbook.md) keeps all 74 sections in order.
+[Look up everything else](04_Lessons/README.md) when you need it: reading notes, lists, links and pictures, tables and code, READMEs, notebooks, Word or PDF files, and three pages on [working with AI](04_Lessons/Markdown_AI_Text.md).
 
-## Resources
+## Why learn it when AI can write it?
 
-[Practice with answers](00_Start_Here/Markdown_Practice_Exercises.md) · [Printable handbook](01_Markdown_Handbooks/Markdown_Beginner_Handbook.pdf) · [Find a template](03_Markdown_Templates/README.md)
-
-## Four ways in
-
-| You want to | Go to |
-|---|---|
-| Learn in order | [Lessons](04_Lessons/) |
-| Understand one idea | [Topics](05_Topics/) |
-| Look something up | [Reference](06_Reference/README.md) |
-| Start from a finished file | [Examples](07_Examples/README.md) |
+You do not have to memorise the marks. You still need to read what an assistant gives you, notice what went missing, say clearly what you want, and take your notes with you.
 
 ## Contents
 
 | Section | Contents | When to use it |
 |---|---|---|
-| [Start Here](00_Start_Here/) | First note; practice exercises; troubleshooting; glossary | First five minutes, and whenever something looks wrong |
-| [Handbooks](01_Markdown_Handbooks/) | Beginner handbook; editors and setup guide | Learn the syntax and how to preview it |
-| [Cheat Sheets](02_Markdown_Cheat_Sheets/) | Simple and advanced references | Find syntax quickly |
-| [Templates](03_Markdown_Templates/) | Minimal note; research notes; project README; class notes; weekly plan; meeting notes | Start writing immediately |
+| [Lessons](04_Lessons/) | Three pages to start, eleven to look up | Learning, or one task at a time |
+| [Reference](06_Reference/README.md) | How do I write…?, the cheat sheet, what each program shows | You forgot a mark |
+| [Start Here](00_Start_Here/) | Common problems, exercises, glossary, first note | Something looks wrong |
+| [Topics](05_Topics/) | Longer answers, one idea each | You want to know why |
+| [Examples](07_Examples/README.md) and [templates](03_Markdown_Templates/) | Finished files and blank copies | Start writing immediately |
+| [Handbooks](01_Markdown_Handbooks/) and [cheat sheets](02_Markdown_Cheat_Sheets/) | The older version of this course; the editors guide | Only if you want the longer text |
 
 ### Start from a template
 
@@ -58,9 +53,9 @@ Do people live longer in richer countries?
 
 ### Quick references
 
-- [Quick card, two pages](06_Reference/Markdown_Quick_Card.md) · [PDF](06_Reference/Markdown_Quick_Card.pdf)
-- [Simple Cheat Sheet](02_Markdown_Cheat_Sheets/Markdown_Simple_Cheat_Sheet.md) · [PDF](02_Markdown_Cheat_Sheets/Markdown_Simple_Cheat_Sheet.pdf)
-- [Advanced Cheat Sheet](02_Markdown_Cheat_Sheets/Markdown_Advanced_Cheat_Sheet.md) · [PDF](02_Markdown_Cheat_Sheets/Markdown_Advanced_Cheat_Sheet.pdf)
+- [Markdown cheat sheet](06_Reference/Markdown_Quick_Card.md) · [PDF](06_Reference/Markdown_Quick_Card.pdf)
+- Older version: [Simple Cheat Sheet](02_Markdown_Cheat_Sheets/Markdown_Simple_Cheat_Sheet.md) · [PDF](02_Markdown_Cheat_Sheets/Markdown_Simple_Cheat_Sheet.pdf)
+- Older version: [Advanced Cheat Sheet](02_Markdown_Cheat_Sheets/Markdown_Advanced_Cheat_Sheet.md) · [PDF](02_Markdown_Cheat_Sheets/Markdown_Advanced_Cheat_Sheet.pdf)
 - [Setup and Editors Guide](01_Markdown_Handbooks/Markdown_Setup_and_Editors_Guide.md) · [PDF](01_Markdown_Handbooks/Markdown_Setup_and_Editors_Guide.pdf)
 - [Why doesn't mine look right?](00_Start_Here/Markdown_Troubleshooting.md) · [PDF](00_Start_Here/Markdown_Troubleshooting.pdf)
 - [Glossary](00_Start_Here/Markdown_Glossary.md) · [PDF](00_Start_Here/Markdown_Glossary.pdf)

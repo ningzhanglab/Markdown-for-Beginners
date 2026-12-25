@@ -1,15 +1,21 @@
-# Instructions for the assistant
+# Goal
 
-## Task
-Reformat `notes.md` with headings and lists.
+Reformat `notes.md` with headings and lists, so that I can find things quickly.
 
-## You may
-- Change layout and headings.
+# Materials
 
-## You must not
-- Change numbers, names, dates or the word "not".
-- Remove any task or limit.
-- Add results or sources.
+Use only `notes.md`.
 
-## Return
-The new note, then a list of every line you changed.
+# Do not
+
+- change numbers, names, dates or the word "not"
+- remove any task or limit
+- add results or sources
+
+# Show me
+
+The new note. Then a list of every line you changed.
+
+# My check
+
+12 lines with content in, 12 lines with the same content out.

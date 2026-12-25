@@ -1,8 +1,12 @@
-# Go Deeper
+# The older handbook in six modules
+
+**You do not need this to learn Markdown.** Start with the [three short pages](../04_Lessons/README.md). For a Word file or a PDF, see [How do I turn my note into Word or PDF?](../04_Lessons/Markdown_Word_and_PDF.md) This page keeps the first version of the course, for people who want the longer text.
 
 [Read all 74 sections in order](Markdown_Beginner_Handbook.md) · [Printable handbook](Markdown_Beginner_Handbook.pdf) · [Setup and editors](Markdown_Setup_and_Editors_Guide.md)
 
-Start with a [reading note](../00_Start_Here/Markdown_First_Note.md). Follow the six modules or choose a task. Section numbers always refer to the original handbook.
+Choose a task or a module. Section numbers refer to the handbook.
+
+<span id="go-deeper"></span>
 
 ## Other ways in
 

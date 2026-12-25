@@ -4,9 +4,11 @@ hide: [toc, navigation]
 
 <div class="course-home" markdown="1">
 
-<p class="eyebrow">Markdown for Research Notes &nbsp; / &nbsp; Getting Started · 1 of 4</p>
+<p class="eyebrow">Markdown for Research Notes &nbsp; / &nbsp; Practice</p>
 
-# Edit a reading note
+<span id="edit-a-reading-note"></span>
+
+# Practice editor
 
 **Reading note exercise.** You have a seminar tomorrow. Change **Reading note** to **Seminar note** on the first line. Keep the `#` and the space. Only the title should change.
 
@@ -86,13 +88,13 @@ Check that you are looking at the preview and have a space after `#`. If live pr
 
 Try `**bold**` for **bold**, `*italic*` for *italic*, `1. item` for a numbered step, `> quote` for a quotation and `[label](address)` for a link. Wrap filenames in backticks. Try `$x^2$` for math when the viewer supports it.
 
-[Full simple cheat sheet](../cheat-sheets/simple.md)
+[Markdown cheat sheet](../reference/quick-card.md)
 
 </details>
 
 You can stop once your local copy opens with the new title and 2007.
 
-[Next · Organize your notes](organize.md) · [Go Deeper](../deep.md) · [Practice with solutions](exercises.md)
+[Install an editor of your own](../learn/start.md) · [What do these marks mean?](../learn/read-the-marks.md) · [Practice with solutions](exercises.md)
 
 </div>
 <script src="../../assets/javascripts/practice.js"></script>

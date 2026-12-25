@@ -1,11 +1,12 @@
-# Instructions for the assistant
+# Goal
 
-## Task
+# Materials
 
-## You may
+# Do not
+
 - 
 
-## You must not
-- 
+# Show me
 
-## Return
+# My check
+

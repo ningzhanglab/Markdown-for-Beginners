@@ -137,7 +137,7 @@
     let name = null;
     try { name = sessionStorage.getItem("markdown-path"); } catch (_) {}
     const has = (p) => (data.paths[p] || []).includes(current.id);
-    if (!name || !has(name)) name = ["quick", "beginner", "intermediate", "advanced"].find(has);
+    if (!name || !has(name)) name = ["quick", "beginner", "intermediate", "advanced", "work-with-ai"].find(has);
     let links;
     if (name) {
       try { sessionStorage.setItem("markdown-path", name); } catch (_) {}

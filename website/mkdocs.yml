@@ -40,21 +40,32 @@ theme:
 nav:
   - Overview: index.md
   - Learn:
-      - Choose a path: learn/index.md
-      - Edit a reading note: start-here/practice.md
+      - Install and first note: learn/start.md
+      - Read the marks: learn/read-the-marks.md
+      - Fix the page: learn/fix-the-page.md
+      - What next: learn/index.md
+      - Reading note: learn/reading-notes.md
+      - Lists and steps: learn/lists.md
+      - Links and pictures: learn/links-and-images.md
+      - Tables and code: learn/code-and-tables.md
+      - README: learn/finish-a-readme.md
+      - Other programs: learn/other-programs.md
+      - Notebooks: learn/notebooks.md
+      - Word and PDF: learn/word-and-pdf.md
+  - Work with AI:
+      - Text from AI: learn/ai-text.md
+      - What AI changed: learn/ai-changes.md
+      - A request to AI: learn/ai-request.md
+  - Practice and older lessons:
+      - Practice editor: start-here/practice.md
+      - Exercises: start-here/exercises.md
       - Your first note: start-here/first-note.md
       - Headings: learn/headings.md
       - Organize your notes: start-here/organize.md
-      - Lists and tasks: learn/lists.md
-      - Links and images: learn/links-and-images.md
-      - Code and tables: learn/code-and-tables.md
       - Check an AI edit: start-here/instructions.md
       - Save and reopen: start-here/save.md
-      - Write a README: learn/finish-a-readme.md
       - Data dictionary: learn/data-dictionary.md
       - Notes across files: learn/research-folder.md
-      - Reading notes and log: learn/reading-notes.md
-      - Exercises: start-here/exercises.md
       - Six modules: deep.md
   - Topics:
       - All topics: topics/index.md
@@ -73,9 +84,9 @@ nav:
       - Diagrams: topics/diagrams.md
       - Renderers: topics/flavors.md
   - Reference:
-      - Find an answer: reference/index.md
-      - Quick card: reference/quick-card.md
-      - Common errors: start-here/troubleshooting.md
+      - How do I write: reference/index.md
+      - Cheat sheet: reference/quick-card.md
+      - Common problems: start-here/troubleshooting.md
       - Complete handbook: handbooks/beginner-handbook.md
       - Syntax by example: cheat-sheets/simple.md
       - Advanced cheat sheet: cheat-sheets/advanced.md

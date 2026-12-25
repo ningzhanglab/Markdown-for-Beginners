@@ -7,7 +7,13 @@ bash build/build_pdfs.sh            # rebuild every PDF
 bash build/build_pdfs.sh Simple     # rebuild only files with "Simple" in the name
 ```
 
-You need [Pandoc](https://pandoc.org/) and a LaTeX engine such as TeX Live or TinyTeX. The script uses XeLaTeX; set `PDF_ENGINE` to change it.
+The cheat sheet, `06_Reference/Markdown_Quick_Card.pdf`, has its own script, because it shows what you type beside what you see and must fit on two pages, the front and back of one sheet:
+
+```bash
+python build/make_quick_card.py PATH-TO/chrome
+```
+
+It needs `pip install -r website/requirements.txt` and Chrome or Chromium. The other PDFs need [Pandoc](https://pandoc.org/) and a LaTeX engine such as TeX Live or TinyTeX. The script uses XeLaTeX; set `PDF_ENGINE` to change it.
 
 ## Why are there `.yaml` files here?
 
