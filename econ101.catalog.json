@@ -887,7 +887,7 @@
   {
    "id": "markdown.quick-card",
    "path": "reference/quick-card/",
-   "title": "Markdown cheat sheet",
+   "title": "Cheat sheet (PDF)",
    "kind": "reference",
    "level": "all",
    "summary": "What you type beside what you see, and common repairs.",
@@ -1377,8 +1377,8 @@
    "markdown.example-ai-instructions"
   ],
   "reference": [
-   "markdown.reference",
    "markdown.quick-card",
+   "markdown.reference",
    "markdown.troubleshooting",
    "markdown.glossary",
    "markdown.topics",
