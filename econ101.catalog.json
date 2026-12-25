@@ -27,7 +27,7 @@
    "title": "What should I learn next?",
    "kind": "overview",
    "level": "all",
-   "summary": "Three pages first, then the page you need.",
+   "summary": "You have read the first pages. Pick the one page you need today.",
    "topics": [],
    "aliases": [
     "where do I start",
@@ -471,7 +471,7 @@
   {
    "id": "markdown.data-dictionary",
    "path": "learn/data-dictionary/",
-   "title": "Data dictionary",
+   "title": "What does each column mean?",
    "kind": "lesson",
    "level": "all",
    "summary": "Record variable names, units and missing codes.",
@@ -1341,10 +1341,10 @@
   "quick": [
    "markdown.start",
    "markdown.read-the-marks",
-   "markdown.fix-the-page"
+   "markdown.fix-the-page",
+   "markdown.learn"
   ],
   "beginner": [
-   "markdown.learn",
    "markdown.research-log",
    "markdown.lists-lesson",
    "markdown.links-images",
@@ -1398,18 +1398,20 @@
    "markdown.flavors",
    "markdown.renderers",
    "markdown.setup",
-   "markdown.headings-lesson",
-   "markdown.first-note",
-   "markdown.save-reopen",
-   "markdown.organize",
    "markdown.data-dictionary",
    "markdown.research-folder",
-   "markdown.check-ai-edits",
-   "markdown.resources",
-   "markdown.cheat-simple",
-   "markdown.cheat-advanced",
-   "markdown.handbook",
-   "markdown.modules"
+   "markdown.resources"
   ]
- }
+ },
+ "archive": [
+  "markdown.headings-lesson",
+  "markdown.first-note",
+  "markdown.save-reopen",
+  "markdown.organize",
+  "markdown.check-ai-edits",
+  "markdown.cheat-simple",
+  "markdown.cheat-advanced",
+  "markdown.handbook",
+  "markdown.modules"
+ ]
 }

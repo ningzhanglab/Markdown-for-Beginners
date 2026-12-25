@@ -22,6 +22,7 @@ These are the first version of the course. You do not need them for the current 
 
 - [Complete handbook](handbooks/beginner-handbook.md) and its [six modules](deep.md)
 - [Simple cheat sheet](cheat-sheets/simple.md) and [advanced cheat sheet](cheat-sheets/advanced.md)
+- Earlier lessons: [headings](learn/headings.md), [your first note](start-here/first-note.md), [save and reopen your note](start-here/save.md), [organize your notes](start-here/organize.md) and [check an AI edit](start-here/instructions.md)
 
 ## I want to work offline
 
