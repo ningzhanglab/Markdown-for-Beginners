@@ -1193,6 +1193,20 @@
    "legacy": []
   },
   {
+   "id": "markdown.resources",
+   "path": "resources/",
+   "title": "All resources",
+   "kind": "reference",
+   "level": "all",
+   "summary": "Every handbook, cheat sheet, template and printable file of this course, in one list.",
+   "topics": [],
+   "aliases": [],
+   "literals": [],
+   "requires": [],
+   "related": [],
+   "legacy": []
+  },
+  {
    "id": "markdown.templates",
    "path": "templates/",
    "title": "Six templates",
@@ -1330,6 +1344,7 @@
    "markdown.fix-the-page"
   ],
   "beginner": [
+   "markdown.learn",
    "markdown.research-log",
    "markdown.lists-lesson",
    "markdown.links-images",
@@ -1347,6 +1362,54 @@
    "markdown.ai-text",
    "markdown.ai-changes",
    "markdown.ai-request"
+  ],
+  "examples": [
+   "markdown.examples",
+   "markdown.exercises",
+   "markdown.practice",
+   "markdown.templates",
+   "markdown.example-research-log",
+   "markdown.example-reading-card",
+   "markdown.example-project-readme",
+   "markdown.example-data-dictionary",
+   "markdown.example-analysis-plan",
+   "markdown.example-interview-record",
+   "markdown.example-ai-instructions"
+  ],
+  "reference": [
+   "markdown.reference",
+   "markdown.quick-card",
+   "markdown.troubleshooting",
+   "markdown.glossary",
+   "markdown.topics",
+   "markdown.headings",
+   "markdown.paragraphs-and-line-breaks",
+   "markdown.emphasis",
+   "markdown.lists",
+   "markdown.links",
+   "markdown.paths-images",
+   "markdown.code",
+   "markdown.tables",
+   "markdown.escaping",
+   "markdown.math",
+   "markdown.academic-extensions",
+   "markdown.html-comments",
+   "markdown.diagrams",
+   "markdown.flavors",
+   "markdown.renderers",
+   "markdown.setup",
+   "markdown.headings-lesson",
+   "markdown.first-note",
+   "markdown.save-reopen",
+   "markdown.organize",
+   "markdown.data-dictionary",
+   "markdown.research-folder",
+   "markdown.check-ai-edits",
+   "markdown.resources",
+   "markdown.cheat-simple",
+   "markdown.cheat-advanced",
+   "markdown.handbook",
+   "markdown.modules"
   ]
  }
 }
