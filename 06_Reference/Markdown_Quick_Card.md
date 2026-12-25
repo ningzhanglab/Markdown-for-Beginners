@@ -1,70 +1,301 @@
-# Markdown quick card
+# Markdown cheat sheet
 
-## Write
+**You type** is the text you write. **You see** is the page it becomes. Keep the marks and change the words. Examples are made up.
 
-| I want to | Type | Watch for |
-|:--|:--|:--|
-| Title, section | `# Title`, `## Section` | Space after `#` |
-| New paragraph | a blank line | One Enter is not enough |
-| Line break | `\` at the end of a line | Varies by viewer |
-| Bold, italic | `**bold**`, `*italic*` | No space inside the marks |
-| Bullet, number | `- item`, `1. step` | Space after the mark |
-| Nested item | indent with 2 to 4 spaces | Preview it |
-| Task | `- [ ] to do`, `- [x] done` | Extension |
-| Quote | `> text` | |
-| Divider | `---` | Blank line above |
-| Literal symbol | `\#`, `\*`, `\_` | Or use backticks |
+## Inside a sentence
 
-## Link and show
+| I want | You type | You see |
+| --- | --- | --- |
+| Bold | `**result**` | **result** |
+| Italic | `*wages*` | *wages* |
+| File or variable name | `` `wage` `` | `wage` |
+| Link | `[The survey](https://example.org)` | [The survey](https://example.org) |
+| Crossed out | `~~old~~` | ~~old~~ |
+| Show the mark itself | `\*wage\*` | \*wage\* |
 
-| I want to | Type | Watch for |
-|:--|:--|:--|
-| Web link | `[label](https://example.com)` | No space before `(` |
-| Local file | `[log](notes/log.md)` | Relative to this note |
-| Up one folder | `../file.md` | |
-| Heading link | `[see](#results)` | Names vary by viewer |
-| Image | `![description](figures/a.png)` | Capital letters count |
-| Code in a line | `` `file.csv` `` | |
+## Titles and paragraphs
 
-Code block: three backticks on their own line, before and after.
+```markdown
+# Commuting and pay
+
+## Data
+
+The survey is from 2023.
+
+We use **one** city.
+```
+
+<!-- see -->
+
+# Commuting and pay
+
+## Data
+
+The survey is from 2023.
+
+We use **one** city.
+
+<!-- /see -->
+
+## A list
+
+```markdown
+- Data
+  - Raw files
+  - Clean files
+- Figures
+```
+
+<!-- see -->
+
+- Data
+  - Raw files
+  - Clean files
+- Figures
+
+<!-- /see -->
+
+## Steps
+
+```markdown
+1. Copy the file.
+   - Keep the original.
+2. Count the rows.
+```
+
+<!-- see -->
+
+1. Copy the file.
+   - Keep the original.
+2. Count the rows.
+
+<!-- /see -->
+
+## Tasks
+
+```markdown
+- [x] Read the paper
+- [ ] Check Table 2
+```
+
+<!-- see -->
+
+- [x] Read the paper
+- [ ] Check Table 2
+
+<!-- /see -->
+
+## A quotation and your own view
+
+```markdown
+> We do not claim a cause. (p. 4)
+
+Skills may explain both.
+```
+
+<!-- see -->
+
+> We do not claim a cause. (p. 4)
+
+Skills may explain both.
+
+<!-- /see -->
+
+## A table
+
+```markdown
+| Variable | Mean |
+|---|---:|
+| Age | 34.1 |
+| Pay | 21.09 |
+```
+
+<!-- see -->
+
+| Variable | Mean |
+|---|---:|
+| Age | 34.1 |
+| Pay | 21.09 |
+
+<!-- /see -->
+
+## A picture
+
+```markdown
+![Pay by age](figures/pay.png)
+```
+
+<!-- see -->
+
+![Pay by age](figures/pay.png)
+
+<!-- /see -->
+
+## Code
 
 ````markdown
 ```python
-print("hello")
+print(wage)
 ```
 ````
 
-## Tables
+<!-- see -->
 
-```markdown
-| Name | Value |
-|:-----|------:|
-| a    |     1 |
+```python
+print(wage)
 ```
 
-`:---` left, `:---:` center, `---:` right. A `|` inside a cell is `\|`.
+<!-- /see -->
 
-## Extensions: check the viewer first
+## A line across the page
 
-| Feature | Type | Fallback |
-|:--|:--|:--|
-| Math | `$x^2$`, `$$ ... $$` | Say it in words |
-| Footnote | `[^1]` and `[^1]: text` | Put it in the sentence |
-| Diagram | code block labelled `mermaid` | Describe the steps |
-| Citation | `[@key]` (Pandoc, Quarto) | Author, year, page |
-| Comment | `<!-- text -->` | Not private |
+```markdown
+First part.
 
-## It looks wrong
+---
+
+Second part.
+```
+
+<!-- see -->
+
+First part.
+
+---
+
+Second part.
+
+<!-- /see -->
+
+## Where is my file?
+
+A link and a picture use the same kind of address. It starts from the folder of your note.
+
+| The file is | Address |
+| --- | --- |
+| beside this note | `notes.md` |
+| in a folder beside this note | `figures/pay.png` |
+| one folder up | `../notes.md` |
+| a section on this page | `#data` |
+
+## When it goes wrong
+
+### The mark stays on the page
+
+**Repair:** put a space after the mark: `# Results`.
+
+```markdown
+#Results
+```
+
+<!-- see -->
+
+#Results
+
+<!-- /see -->
+
+### Two lines become one
+
+**Repair:** put an empty line between them.
+
+```markdown
+The first line.
+The second line.
+```
+
+<!-- see -->
+
+The first line.
+The second line.
+
+<!-- /see -->
+
+### Your view joins the quotation
+
+**Repair:** put an empty line after the quotation.
+
+```markdown
+> We do not claim a cause.
+I think they should.
+```
+
+<!-- see -->
+
+> We do not claim a cause.
+I think they should.
+
+<!-- /see -->
+
+### Your note joins the table
+
+**Repair:** put an empty line after the table.
+
+```markdown
+| Variable | Mean |
+|---|---:|
+| Age | 34.1 |
+One city only.
+```
+
+<!-- see -->
+
+| Variable | Mean |
+|---|---:|
+| Age | 34.1 |
+One city only.
+
+<!-- /see -->
+
+### A word disappears
+
+**Repair:** put backticks around it: `` `<country>` ``.
+
+```markdown
+The mean wage in <country> is 21.
+```
+
+<!-- see -->
+
+The mean wage in <country> is 21.
+
+<!-- /see -->
+
+### Three more
 
 | You see | Check |
-|:--|:--|
-| `##Title` as text | Space after `#` |
-| Lines joined | Blank line |
-| Everything grey | Closing backticks |
-| Table as text | Dash row, blank line above |
-| No image | Path, capitals, extension |
-| File `notes.md.txt` | Remove the final `.txt` |
+| --- | --- |
+| The rest of the page looks like code | Three closing backticks |
+| Bars instead of a table | The row of dashes, and an empty line above |
+| No picture | Folder, spelling, capital letters |
+
+## A whole note
+
+```markdown
+# Lee (2021): Commuting and pay
+
+> We do not claim a cause. (p. 4)
+
+Skills may explain both.
+
+## To check
+
+- [ ] Are part-timers included?
+```
+
+<!-- see -->
+
+# Lee (2021): Commuting and pay
+
+> We do not claim a cause. (p. 4)
+
+Skills may explain both.
+
+## To check
+
+- [ ] Are part-timers included?
+
+<!-- /see -->
 
 ## Before you share
 
-Read numbers, names and "not" against your source. Check links where the reader will open them. Remove private data, including in comments.
+Compare numbers, names and the word *not* with your source. Click the links. Remove private information, also from hidden comments.

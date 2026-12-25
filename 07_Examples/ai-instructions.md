@@ -1,6 +1,6 @@
 # AI project instructions
 
-State what an assistant may change, and what it must leave alone.
+State what you want, what must not change, and how you will check it. [How do I write a request AI can follow?](../04_Lessons/Markdown_AI_Request.md) explains the five parts.
 
 <!-- example: ai-instructions -->
 

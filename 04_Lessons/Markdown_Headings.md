@@ -1,9 +1,9 @@
 # Why is my title showing a `#`?
 
+*Older lesson.* The current page is [What do these marks mean?](Markdown_Read_the_Marks.md)
+
 <!-- margin: term | Rendered | The formatted view. The text you typed is the source; both are the same note. -->
 <!-- margin: myth | More # makes a bigger title | It is the other way round: one # is the top level, and each extra # goes one level down. -->
-
-*Beginner · Headings*
 
 You have a reading note for tomorrow's seminar. It should open with a title you can spot at a glance.
 

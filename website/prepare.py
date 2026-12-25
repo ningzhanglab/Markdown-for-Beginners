@@ -14,6 +14,10 @@ import re
 import shutil
 import sys
 
+import markdown
+
+import pairs
+
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 OUT = os.path.join(HERE, "_docs")
@@ -28,6 +32,8 @@ R = "06_Reference"
 E = "07_Examples"
 
 LESSONS = {
+    "Install_and_First_Note": "start", "Read_the_Marks": "read-the-marks", "Fix_the_Page": "fix-the-page",
+    "Other_Programs": "other-programs", "Notebooks": "notebooks", "AI_Text": "ai-text", "AI_Changes": "ai-changes", "AI_Request": "ai-request", "Word_and_PDF": "word-and-pdf",
     "Headings": "headings", "Lists_and_Tasks": "lists", "Links_and_Images": "links-and-images",
     "Code_and_Tables": "code-and-tables", "Finish_a_README": "finish-a-readme",
     "Data_Dictionary": "data-dictionary", "Research_Folder": "research-folder", "Reading_Notes": "reading-notes",
@@ -66,6 +72,7 @@ PAGES = {
 
 # repository links that point at a folder page or a page built elsewhere
 ALIASES = {
+    "README.md": "index.md",
     L: "learn/index.md",
     TOPICS: "topics/index.md",
     f"{T}/README.md": "templates.md",
@@ -388,6 +395,70 @@ def with_widgets(body):
     return re.sub(r"^(\*\*In one line\.\*\* .*)$", r"\1\n{ .recap }", body, flags=re.M)
 
 
+def inline(text):
+    return re.sub(r"^<p>|</p>$", "", markdown.markdown(text.strip()))
+
+
+def with_components(body, folder):
+    """Turn marked blocks into components of the approved Econ101 kit.
+
+    GitHub shows the same blocks as a list, a table or plain text. The shared
+    renderer copies a data-econ-kit block as it is, so only kit markup goes in.
+    """
+    def kit(inner):
+        return f"<div data-econ-kit>{inner}</div>"
+
+    def quiz(m):
+        question, *answers = [line for line in m[1].strip().split("\n") if line]
+        out = ""
+        for line in answers:
+            answer, reply = line[2:].split(": ", 1)
+            right = ' class="ok"' if reply.startswith("**Yes.**") else ""
+            out += (f'<div><label><input type="radio" name="quiz"> {inline(answer)}</label>'
+                    f"<p{right}>{inline(reply)}</p></div>")
+        return kit(f'<fieldset class="quiz"><legend>{inline(question.strip("*"))}</legend>{out}</fieldset>')
+
+    def pieces(m):
+        out = ""
+        for line in m[1].strip().split("\n")[2:]:
+            piece, text = re.match(r"\| `(.+?)` \| (.+) \|$", line).groups()
+            piece = html.escape(piece).replace("[ ]", "[\u00a0]")
+            out += f'<button class="token" data-explain="{html.escape(text)}">{piece}</button>'
+        return kit('<div class="work" data-walk><p class="lab">Select a piece to see what it does</p>'
+                   f'<div class="tokens">{out}</div><p class="explain" aria-live="polite"></p></div>')
+
+    def tabs(m):
+        parts = re.split(r"(?m)^\*\*([^*\n]+)\*\*\n\n(?=1\. )", m[1].strip())[1:]
+        names, texts = parts[::2], parts[1::2]
+        assert len(names) == 2, names
+        labels = "".join(
+            f'<label><input type="radio" name="version" value="{v}"{" checked" if v == "a" else ""}>{name}</label>'
+            for v, name in zip("ab", names))
+        panels = "".join(f'<div class="p{v}">{markdown.markdown(text)}</div>' for v, text in zip("ab", texts))
+        return kit(f'<div class="tabs"><fieldset><legend class="sr">Choose yours</legend>{labels}</fieldset>{panels}</div>')
+
+    def versions(m):
+        marked = set(map(int, m[1].split(",")))
+        sides = re.findall(r"\*\*([^*\n]+)\*\*\n\n```text\n(.*?)\n```", m[2], re.S)
+        out = ""
+        for i, (label, text) in enumerate(sides):
+            lines = [html.escape(line) for line in text.split("\n")]
+            if i == 0:
+                lines = [f'<mark class="was">{x}\n</mark>' if n in marked else x + "\n" for n, x in enumerate(lines)]
+                text = "".join(lines).rstrip("\n")
+            else:
+                text = "\n".join(lines)
+            out += f'<div><p class="lab">{label}</p><pre>{text}</pre></div>'
+        question, answer = re.search(r"<summary>(.*?)</summary>\n\n(.*?)\n\n</details>", m[2], re.S).groups()
+        return kit(f'<div class="wide two">{out}</div><details class="reveal"><summary>{question}</summary>'
+                   f"<p>{inline(answer)}</p></details>")
+
+    body = pairs.fill(body, folder)
+    for name, build in (("quiz", quiz), ("pieces", pieces), ("tabs", tabs)):
+        body = re.sub(rf"<!-- {name} -->\n(.*?)<!-- /{name} -->", build, body, flags=re.S)
+    return re.sub(r"<!-- versions: ([\d,]+) -->\n(.*?)<!-- /versions -->", versions, body, flags=re.S)
+
+
 def search_index(catalog, sections):
     keys = ("id", "path", "title", "kind", "summary", "aliases", "literals")
     handbook = [
@@ -432,7 +503,7 @@ def main():
         body = demo_headings(body)
         if src in SECTIONED:
             body = demote(body, title if SECTIONED[src] else None)
-        body = with_widgets(course_links(body, src, page))
+        body = with_components(with_widgets(course_links(body, src, page)), os.path.dirname(src))
         if page == "handbooks/beginner-handbook.md":
             body = with_contents(body, sections)
         if page == "reference/index.md":
@@ -441,7 +512,8 @@ def main():
         body = open_details(body)
         body = link_named_files(body, page)
         body = add_after_first_heading(body, pdf_note(src, page))
-        head = f"---\ntitle: {json.dumps(title)}\n---\n\n" if title else ""
+        label = titles.get(url) or title  # the sidebar name
+        head = f"---\ntitle: {json.dumps(label)}\n---\n\n" if label else ""
         root = "../" if "/" in page else ""
         footer = " · ".join(
             f"[{label}]({root}{dest})" for label, dest in (

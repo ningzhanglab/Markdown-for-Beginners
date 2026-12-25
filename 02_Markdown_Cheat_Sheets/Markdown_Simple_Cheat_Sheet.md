@@ -1,6 +1,6 @@
 # Start here
 
-This sheet teaches by example. For a two-page lookup, use the [quick card](../06_Reference/Markdown_Quick_Card.md).
+*Older version.* The current sheet is [Markdown cheat sheet](../06_Reference/Markdown_Quick_Card.md).
 
 Markdown is **normal text with a few simple symbols for formatting**.
 

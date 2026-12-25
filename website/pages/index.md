@@ -8,56 +8,76 @@ hide: [toc, navigation]
 
 # Markdown for Research Notes
 
-Turn a reading question into a note you can keep. No GitHub account required.
+**Short answer:** Markdown is a simple way to write formatted text, and AI assistants use it all the time. An assistant can write it for you. You still need to see whether the result is right.
 
-[Start learning](learn/index.md){ .primary } [Quick start](start-here/practice.md) · [Browse topics](topics/index.md) · [Cheat sheet](reference/quick-card.md)
+[Start with page one](learn/start.md){ .primary } [Practice editor](start-here/practice.md) · [Look something up](reference/index.md) · [Cheat sheet](reference/quick-card.md)
+
+## What it looks like
+
+You type ordinary words and add a few marks. A program turns the marks into a formatted page.
 
 <div class="spread specimen">
 <div class="sheet"><span class="eyebrow">What you type</span><pre class="original"><code>{{SOURCE}}</code></pre></div>
 <div class="sheet"><span class="eyebrow">What you see</span>{{RESULT}}</div>
 </div>
 
-Read the example or change the title yourself. Nothing to install.
+## What it is good for
 
-## Two ways to learn
+- **Notes that last.** A Markdown file is plain text. You can open it in almost any editor, now and years from now.
+- **Research folders.** The file that explains a project, usually called `README.md`, is written in Markdown.
+- **Code and results together.** The text cells in Jupyter and Colab use Markdown.
 
-<div class="spread" markdown="1">
-<div markdown="1">
+## If AI can write it, why should I learn it?
 
-### [Getting Started](start-here/practice.md)
+You do not have to memorise the marks. But four things are still up to you.
 
-Prepare for a seminar, spot a missing instruction and reopen your note on your computer.
+### 1. Read what the assistant gives you
 
-</div>
-<div markdown="1">
+Its answer often contains `##`, `**` and `|`. If you know what they mean, a copied answer is a note you can use, not a page full of strange signs.
 
-### [Go Deeper](deep.md)
+### 2. Notice what went missing
 
-Follow six modules or go straight to the [complete handbook](handbooks/beginner-handbook.md) for all 74 sections.
+You ask an assistant to tidy the rules for your data.
 
-</div>
-</div>
+| Your version | The tidy version |
+| --- | --- |
+| Use the 2007 sample. | Use the **2007** sample. |
+| Do not edit the raw data. | |
 
-## Is this for me?
+The new version looks better, and one rule is gone. Markdown gives no warning when content disappears, and neither may the assistant.
 
-Use Markdown for research notes, project instructions and reading logs: text you want to reopen, compare and share without a special program. An AI assistant can help rearrange a note. You check the facts, the numbers, the word "not" and the links.
+### 3. Say clearly what you want
 
-You need a browser or any plain-text editor. No account is required. You can skip math, diagrams and citation tools until a task needs them.
+Headings let you separate the question, the data and the limits. You can then check the answer against each part. Some AI tools also keep their project instructions in a Markdown file.
+
+### 4. Take your notes with you
+
+The same file can go to another assistant, a co-author or your own archive. It is not locked inside one chat.
+
+Three pages show how: [use what AI gives you](learn/ai-text.md), [see what it changed](learn/ai-changes.md) and [write a clear request](learn/ai-request.md).
+
+<span id="getting-started"></span><span id="two-ways-to-learn"></span>
+
+## How much do I need?
+
+**Three short pages:**
+
+1. [Do I need to install Markdown?](learn/start.md) Write your first note.
+2. [What do these marks mean?](learn/read-the-marks.md) Read any Markdown file.
+3. [Why does my page look wrong?](learn/fix-the-page.md) Find and repair problems.
+
+[Look up everything else](learn/index.md) when you need it.
+
+**You can wait** if you write only in Word, do not use code and rarely use AI to organise material. Come back when you meet your first `.md` file.
+
+<span id="go-deeper"></span><span id="resources"></span>
 
 ## Look something up
 
-[Headings](topics/headings.md) · [Line breaks](topics/paragraphs-and-line-breaks.md) · [Links](topics/links.md) · [Images and paths](topics/paths-and-images.md) · [Tables](topics/tables.md) · [Code](topics/code.md) · [Find a symbol or problem](reference/index.md)
-
-## Something looks wrong
-
-[My heading shows a `#`](start-here/troubleshooting.md#my-heading-shows-results-instead-of-a-heading) · [My table is plain text](start-here/troubleshooting.md#my-table-shows-as-plain-text) · [My image is missing](start-here/troubleshooting.md#my-image-does-not-show) · [I cannot find my file](start-here/troubleshooting.md#i-copied-the-note-but-cannot-find-a-file)
-
-## Start from a finished file
-
-[Project README](examples/project-readme.md) · [Reading card](examples/reading-card.md) · [Data dictionary](examples/data-dictionary.md) · [All examples](examples/index.md) · [Six templates](templates.md)
-
-## [Resources](resources.md)
-
-[Complete handbook](handbooks/beginner-handbook.md) · [Cheat sheets](cheat-sheets/simple.md) · [Fix a problem](start-here/troubleshooting.md) · [Choose an editor](handbooks/setup-and-editors.md)
+- [How do I write…?](reference/index.md)
+- [Why doesn’t mine look right?](start-here/troubleshooting.md)
+- [Markdown cheat sheet](reference/quick-card.md)
+- [Finished examples](examples/index.md) and [six templates](templates.md)
+- [Older handbook, sheets and lessons](resources.md)
 
 </div>

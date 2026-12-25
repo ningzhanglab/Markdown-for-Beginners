@@ -1,6 +1,6 @@
 # Save and reopen your note
 
-*Getting Started · 4 of 4*
+*Older lesson.* The current page is [Do I need to install Markdown?](../04_Lessons/Markdown_Install_and_First_Note.md)
 
 The goal is to find `notes.md` on your computer tomorrow, open it and see `# Seminar note` followed by your question and the year 2007.
 

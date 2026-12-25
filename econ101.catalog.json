@@ -24,10 +24,10 @@
   {
    "id": "markdown.learn",
    "path": "learn/",
-   "title": "Learn",
+   "title": "What should I learn next?",
    "kind": "overview",
    "level": "all",
-   "summary": "Quick Start, Beginner, Intermediate and Advanced paths.",
+   "summary": "Three pages first, then the page you need.",
    "topics": [],
    "aliases": [
     "where do I start",
@@ -55,10 +55,10 @@
   {
    "id": "markdown.reference",
    "path": "reference/",
-   "title": "Reference",
+   "title": "How do I write…?",
    "kind": "reference",
    "level": "all",
-   "summary": "Find a symbol, task or problem.",
+   "summary": "Find what you want to write and copy the line.",
    "topics": [],
    "aliases": [
     "look up",
@@ -87,12 +87,200 @@
    "legacy": []
   },
   {
-   "id": "markdown.practice",
-   "path": "start-here/practice/",
-   "title": "Edit a reading note",
+   "id": "markdown.start",
+   "path": "learn/start/",
+   "title": "Do I need to install Markdown?",
    "kind": "lesson",
    "level": "beginner",
-   "summary": "Change one title and save the file.",
+   "summary": "Install an editor, write three lines and open the preview.",
+   "topics": [
+    "quick-start"
+   ],
+   "aliases": [
+    "install markdown",
+    "download markdown",
+    "VS Code",
+    "open a .md file"
+   ],
+   "literals": [
+    ".md"
+   ],
+   "requires": [],
+   "related": [],
+   "legacy": []
+  },
+  {
+   "id": "markdown.read-the-marks",
+   "path": "learn/read-the-marks/",
+   "title": "What do these marks mean?",
+   "kind": "lesson",
+   "level": "beginner",
+   "summary": "Read a Markdown file someone else wrote.",
+   "topics": [
+    "quick-start"
+   ],
+   "aliases": [
+    "what does # mean",
+    "read markdown"
+   ],
+   "literals": [],
+   "requires": [],
+   "related": [],
+   "legacy": []
+  },
+  {
+   "id": "markdown.fix-the-page",
+   "path": "learn/fix-the-page/",
+   "title": "Why does my page look wrong?",
+   "kind": "lesson",
+   "level": "beginner",
+   "summary": "Find and repair the problems beginners meet most.",
+   "topics": [
+    "quick-start"
+   ],
+   "aliases": [
+    "page looks wrong",
+    "repair"
+   ],
+   "literals": [],
+   "requires": [],
+   "related": [],
+   "legacy": []
+  },
+  {
+   "id": "markdown.other-programs",
+   "path": "learn/other-programs/",
+   "title": "Why does my note look different in another program?",
+   "kind": "lesson",
+   "level": "intermediate",
+   "summary": "What travels between GitHub, VS Code and Pandoc.",
+   "topics": [
+    "flavors"
+   ],
+   "aliases": [
+    "looks different",
+    "github and vs code"
+   ],
+   "literals": [],
+   "requires": [],
+   "related": [],
+   "legacy": []
+  },
+  {
+   "id": "markdown.notebooks",
+   "path": "learn/notebooks/",
+   "title": "How do I write text in Jupyter or Colab?",
+   "kind": "lesson",
+   "level": "intermediate",
+   "summary": "Text cells before and after your code.",
+   "topics": [
+    "code"
+   ],
+   "aliases": [
+    "jupyter",
+    "colab",
+    "text cell",
+    "markdown cell"
+   ],
+   "literals": [],
+   "requires": [],
+   "related": [],
+   "legacy": []
+  },
+  {
+   "id": "markdown.word-and-pdf",
+   "path": "learn/word-and-pdf/",
+   "title": "How do I turn my note into Word or PDF?",
+   "kind": "lesson",
+   "level": "advanced",
+   "summary": "Quarto and Pandoc, step by step.",
+   "topics": [
+    "flavors"
+   ],
+   "aliases": [
+    "convert to word",
+    "export pdf",
+    "pandoc",
+    "quarto"
+   ],
+   "literals": [
+    ".docx"
+   ],
+   "requires": [],
+   "related": [],
+   "legacy": []
+  },
+  {
+   "id": "markdown.ai-text",
+   "path": "learn/ai-text/",
+   "title": "What do I do with the Markdown AI gives me?",
+   "kind": "lesson",
+   "level": "intermediate",
+   "summary": "Save it, paste it cleanly, remove what you do not need.",
+   "topics": [
+    "research"
+   ],
+   "aliases": [
+    "chatgpt",
+    "claude",
+    "stars in the answer",
+    "paste into word",
+    "paste from markdown"
+   ],
+   "literals": [
+    "**"
+   ],
+   "requires": [],
+   "related": [],
+   "legacy": []
+  },
+  {
+   "id": "markdown.ai-changes",
+   "path": "learn/ai-changes/",
+   "title": "Did AI change what I wrote?",
+   "kind": "lesson",
+   "level": "intermediate",
+   "summary": "Compare numbers, small words, limits and copied tables.",
+   "topics": [
+    "research"
+   ],
+   "aliases": [
+    "ai deleted something",
+    "compare two versions",
+    "copy a table from a paper"
+   ],
+   "literals": [],
+   "requires": [],
+   "related": [],
+   "legacy": []
+  },
+  {
+   "id": "markdown.ai-request",
+   "path": "learn/ai-request/",
+   "title": "How do I write a request AI can follow?",
+   "kind": "lesson",
+   "level": "intermediate",
+   "summary": "Five parts under clear headings, saved for next time.",
+   "topics": [
+    "research"
+   ],
+   "aliases": [
+    "prompt",
+    "write a prompt",
+    "instructions for ai"
+   ],
+   "literals": [],
+   "requires": [],
+   "related": [],
+   "legacy": []
+  },
+  {
+   "id": "markdown.practice",
+   "path": "start-here/practice/",
+   "title": "Practice editor",
+   "kind": "example",
+   "level": "all",
+   "summary": "Write in your browser and see the result.",
    "topics": [
     "quick-start"
    ],
@@ -111,7 +299,7 @@
    "path": "start-here/first-note/",
    "title": "Your first note",
    "kind": "lesson",
-   "level": "beginner",
+   "level": "all",
    "summary": "A six-line research note.",
    "topics": [
     "quick-start"
@@ -132,7 +320,7 @@
    "path": "learn/headings/",
    "title": "Why is my title showing a #?",
    "kind": "lesson",
-   "level": "beginner",
+   "level": "all",
    "summary": "Write a title and sections, then break and repair one.",
    "topics": [
     "headings"
@@ -141,9 +329,7 @@
     "title lesson"
    ],
    "literals": [],
-   "requires": [
-    "markdown.first-note"
-   ],
+   "requires": [],
    "related": [],
    "legacy": []
   },
@@ -152,7 +338,7 @@
    "path": "start-here/organize/",
    "title": "Organize your notes",
    "kind": "lesson",
-   "level": "beginner",
+   "level": "all",
    "summary": "Turn a sentence into sections and tasks.",
    "topics": [
     "headings",
@@ -169,10 +355,10 @@
   {
    "id": "markdown.lists-lesson",
    "path": "learn/lists/",
-   "title": "Turn a paragraph into a checklist",
+   "title": "How do I write a list or a set of steps?",
    "kind": "lesson",
    "level": "beginner",
-   "summary": "Bullets, numbers, task boxes and bold.",
+   "summary": "Bullets, numbered steps, smaller points and task boxes.",
    "topics": [
     "lists"
    ],
@@ -187,10 +373,10 @@
   {
    "id": "markdown.links-images",
    "path": "learn/links-and-images/",
-   "title": "Point to a file or a figure",
+   "title": "How do I link to a file or show a picture?",
    "kind": "lesson",
    "level": "beginner",
-   "summary": "Links, images and relative paths.",
+   "summary": "Links, pictures and where the address starts.",
    "topics": [
     "links",
     "paths"
@@ -206,10 +392,10 @@
   {
    "id": "markdown.code-tables",
    "path": "learn/code-and-tables/",
-   "title": "Show a command and a small table",
+   "title": "How do I make a small table or show code?",
    "kind": "lesson",
    "level": "beginner",
-   "summary": "Backticks, code blocks and tables.",
+   "summary": "Rows of dashes, backticks and code blocks.",
    "topics": [
     "code",
     "tables"
@@ -225,7 +411,7 @@
    "path": "start-here/instructions/",
    "title": "Check an AI edit",
    "kind": "lesson",
-   "level": "beginner",
+   "level": "all",
    "summary": "Find the instruction a rewrite removed.",
    "topics": [
     "ai"
@@ -244,7 +430,7 @@
    "path": "start-here/save/",
    "title": "Save and reopen your note",
    "kind": "lesson",
-   "level": "beginner",
+   "level": "all",
    "summary": "Save notes.md and find it again.",
    "topics": [
     "files"
@@ -265,10 +451,10 @@
   {
    "id": "markdown.readme-lesson",
    "path": "learn/finish-a-readme/",
-   "title": "Write a README on your own",
+   "title": "How do I write a README that others can follow?",
    "kind": "lesson",
    "level": "beginner",
-   "summary": "Finish a small project file without copying.",
+   "summary": "Explain a research folder in one page.",
    "topics": [
     "files"
    ],
@@ -287,7 +473,7 @@
    "path": "learn/data-dictionary/",
    "title": "Data dictionary",
    "kind": "lesson",
-   "level": "intermediate",
+   "level": "all",
    "summary": "Record variable names, units and missing codes.",
    "topics": [
     "tables",
@@ -310,7 +496,7 @@
    "path": "learn/research-folder/",
    "title": "Notes across several files",
    "kind": "lesson",
-   "level": "intermediate",
+   "level": "all",
    "summary": "Split a project into linked notes.",
    "topics": [
     "links",
@@ -328,10 +514,10 @@
   {
    "id": "markdown.research-log",
    "path": "learn/reading-notes/",
-   "title": "Reading notes and research log",
+   "title": "How do I write a reading note I can trust later?",
    "kind": "lesson",
-   "level": "intermediate",
-   "summary": "Keep the paper's claim apart from your view.",
+   "level": "beginner",
+   "summary": "Keep the paper’s words apart from your own.",
    "topics": [
     "research"
    ],
@@ -349,7 +535,7 @@
    "path": "topics/headings/",
    "title": "Headings",
    "kind": "topic",
-   "level": "beginner",
+   "level": "all",
    "summary": "Titles and section levels.",
    "topics": [
     "headings"
@@ -374,7 +560,7 @@
    "path": "topics/paragraphs-and-line-breaks/",
    "title": "Paragraphs and line breaks",
    "kind": "topic",
-   "level": "beginner",
+   "level": "all",
    "summary": "Blank lines and hard breaks.",
    "topics": [
     "paragraphs-and-line-breaks"
@@ -398,7 +584,7 @@
    "path": "topics/emphasis/",
    "title": "Bold, italic and strikethrough",
    "kind": "topic",
-   "level": "beginner",
+   "level": "all",
    "summary": "Emphasis marks.",
    "topics": [
     "emphasis"
@@ -423,7 +609,7 @@
    "path": "topics/lists/",
    "title": "Lists and task boxes",
    "kind": "topic",
-   "level": "beginner",
+   "level": "all",
    "summary": "Bullets, numbers, nesting and checkboxes.",
    "topics": [
     "lists"
@@ -449,7 +635,7 @@
    "path": "topics/links/",
    "title": "Links",
    "kind": "topic",
-   "level": "beginner",
+   "level": "all",
    "summary": "Web, file and heading links.",
    "topics": [
     "links"
@@ -474,7 +660,7 @@
    "path": "topics/paths-and-images/",
    "title": "Images and relative paths",
    "kind": "topic",
-   "level": "beginner",
+   "level": "all",
    "summary": "Show a figure and keep it working after a move.",
    "topics": [
     "paths-and-images"
@@ -499,7 +685,7 @@
    "path": "topics/code/",
    "title": "Inline code and code blocks",
    "kind": "topic",
-   "level": "beginner",
+   "level": "all",
    "summary": "Show text exactly as typed.",
    "topics": [
     "code"
@@ -524,7 +710,7 @@
    "path": "topics/tables/",
    "title": "Tables",
    "kind": "topic",
-   "level": "beginner",
+   "level": "all",
    "summary": "Make a small table and fix one that fails.",
    "topics": [
     "tables"
@@ -551,7 +737,7 @@
    "path": "topics/escaping/",
    "title": "Symbols, quotes and dividers",
    "kind": "topic",
-   "level": "intermediate",
+   "level": "all",
    "summary": "Show a symbol literally; quote; divide.",
    "topics": [
     "escaping"
@@ -577,7 +763,7 @@
    "path": "topics/math/",
    "title": "Math",
    "kind": "topic",
-   "level": "advanced",
+   "level": "all",
    "summary": "Inline and display equations.",
    "topics": [
     "math"
@@ -602,7 +788,7 @@
    "path": "topics/academic-extensions/",
    "title": "Footnotes, front matter, citations",
    "kind": "topic",
-   "level": "advanced",
+   "level": "all",
    "summary": "Extensions for academic writing.",
    "topics": [
     "academic-extensions"
@@ -628,7 +814,7 @@
    "path": "topics/html-comments/",
    "title": "HTML, comments and collapsible sections",
    "kind": "topic",
-   "level": "advanced",
+   "level": "all",
    "summary": "What is hidden is not private.",
    "topics": [
     "html-comments"
@@ -652,7 +838,7 @@
    "path": "topics/diagrams/",
    "title": "Diagrams with Mermaid",
    "kind": "topic",
-   "level": "advanced",
+   "level": "all",
    "summary": "Small flowcharts with a text fallback.",
    "topics": [
     "diagrams"
@@ -676,7 +862,7 @@
    "path": "topics/flavors/",
    "title": "Renderers and flavors",
    "kind": "topic",
-   "level": "advanced",
+   "level": "all",
    "summary": "Why a file looks different elsewhere.",
    "topics": [
     "flavors"
@@ -701,10 +887,10 @@
   {
    "id": "markdown.quick-card",
    "path": "reference/quick-card/",
-   "title": "Quick card",
+   "title": "Markdown cheat sheet",
    "kind": "reference",
    "level": "all",
-   "summary": "Two printed pages of syntax and fixes.",
+   "summary": "What you type beside what you see, and common repairs.",
    "topics": [],
    "aliases": [
     "cheat sheet",
@@ -736,7 +922,7 @@
   {
    "id": "markdown.cheat-simple",
    "path": "cheat-sheets/simple/",
-   "title": "Syntax by example",
+   "title": "Simple cheat sheet (older version)",
    "kind": "reference",
    "level": "beginner",
    "summary": "Each basic mark with an example.",
@@ -752,7 +938,7 @@
   {
    "id": "markdown.cheat-advanced",
    "path": "cheat-sheets/advanced/",
-   "title": "Advanced cheat sheet",
+   "title": "Advanced cheat sheet (older version)",
    "kind": "reference",
    "level": "advanced",
    "summary": "Paths, citations, math and research patterns.",
@@ -766,7 +952,7 @@
   {
    "id": "markdown.handbook",
    "path": "handbooks/beginner-handbook/",
-   "title": "Complete handbook",
+   "title": "Complete handbook (older version)",
    "kind": "reference",
    "level": "all",
    "summary": "All 74 sections in order.",
@@ -783,7 +969,7 @@
   {
    "id": "markdown.modules",
    "path": "deep/",
-   "title": "Six modules",
+   "title": "Handbook in six modules (older version)",
    "kind": "overview",
    "level": "all",
    "summary": "The handbook grouped into modules.",
@@ -816,10 +1002,10 @@
   {
    "id": "markdown.troubleshooting",
    "path": "start-here/troubleshooting/",
-   "title": "Common errors",
+   "title": "Why doesn’t mine look right?",
    "kind": "error",
    "level": "all",
-   "summary": "Symptom, check and fix.",
+   "summary": "Find what you see, and the likely fix.",
    "topics": [],
    "aliases": [
     "troubleshooting",
@@ -1139,35 +1325,28 @@
  ],
  "paths": {
   "quick": [
-   "markdown.practice",
-   "markdown.organize",
-   "markdown.check-ai-edits",
-   "markdown.save-reopen"
+   "markdown.start",
+   "markdown.read-the-marks",
+   "markdown.fix-the-page"
   ],
   "beginner": [
-   "markdown.first-note",
-   "markdown.headings-lesson",
-   "markdown.organize",
+   "markdown.research-log",
    "markdown.lists-lesson",
    "markdown.links-images",
    "markdown.code-tables",
-   "markdown.check-ai-edits",
-   "markdown.save-reopen",
    "markdown.readme-lesson"
   ],
   "intermediate": [
-   "markdown.escaping",
-   "markdown.links",
-   "markdown.data-dictionary",
-   "markdown.research-folder",
-   "markdown.research-log"
+   "markdown.other-programs",
+   "markdown.notebooks"
   ],
   "advanced": [
-   "markdown.math",
-   "markdown.academic-extensions",
-   "markdown.html-comments",
-   "markdown.diagrams",
-   "markdown.flavors"
+   "markdown.word-and-pdf"
+  ],
+  "work-with-ai": [
+   "markdown.ai-text",
+   "markdown.ai-changes",
+   "markdown.ai-request"
   ]
  }
 }
