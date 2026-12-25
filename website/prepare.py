@@ -500,6 +500,8 @@ def main():
     for src, page in PAGES.items():
         url = page[:-len("index.md")] if page.endswith("index.md") else page[:-3] + "/"
         title, body = page_title(src) or titles.get(url), read(src)
+        if page == "reference/quick-card.md":  # the site says that there is a PDF; the PDF itself does not
+            body = re.sub(r"^# .*", lambda _: "# " + titles[url], body, count=1)
         body = demo_headings(body)
         if src in SECTIONED:
             body = demote(body, title if SECTIONED[src] else None)

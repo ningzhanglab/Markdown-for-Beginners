@@ -1,14 +1,10 @@
 # What should I learn next?
 
-**Short answer:** Read three short pages. After that, open only the page you need today.
+**Short answer:** If you have read the first three pages, you know enough to work. From here, open only the page you need today.
 
-## Start with these three
+New here? Read these three in order: [Do I need to install Markdown?](Markdown_Install_and_First_Note.md), [What do these marks mean?](Markdown_Read_the_Marks.md) and [Why does my page look wrong?](Markdown_Fix_the_Page.md)
 
-1. [Do I need to install Markdown?](Markdown_Install_and_First_Note.md) Write your first note.
-2. [What do these marks mean?](Markdown_Read_the_Marks.md) Read any Markdown file.
-3. [Why does my page look wrong?](Markdown_Fix_the_Page.md) Find and repair problems.
-
-## Then choose what you need today
+## Choose what you need today
 
 | I want to | Page |
 | --- | --- |
